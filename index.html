@@ -1,560 +1,2382 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thai AirAsia Academy - Register for Program Details</title>
-  <!-- Tailwind CSS CDN -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAA Room & Facility Booking System</title>
+  
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Prompt for Thai & Inter for EN -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body {
-      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.8"></script>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Sarabun', 'Inter', 'sans-serif'] },
+          colors: { aaRed: '#E11D2B', aaDarkRed: '#B9131E' }
+        }
+      }
     }
+  </script>
+  <style>
+    body { font-family: 'Sarabun', 'Inter', sans-serif; background-color: #F8FAFC; }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #F1F5F9; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+    
+    /* Triangle Note Flag */
+    .note-flag {
+      position: absolute;
+      top: 0; right: 0;
+      width: 0; height: 0;
+      border-top: 14px solid #FBBF24; 
+      border-left: 14px solid transparent;
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.2s;
+    }
+    .note-flag:hover { border-top-color: #F59E0B; border-top-width: 18px; border-left-width: 18px; }
   </style>
+<style>
+body{background:linear-gradient(180deg,#fff5f5 0,#f8fafc 240px)}
+.tab-content{border-radius:24px!important;border:1px solid #eef0f4!important;box-shadow:0 12px 32px -16px rgba(15,23,42,.18)!important}
+.page-hd{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #f1f5f9}
+.page-hd h2{font-weight:800;font-size:18px;color:#1e293b;display:flex;gap:8px;align-items:center}
+.page-hd p{font-size:12px;color:#94a3b8}
+.datebox{display:flex;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:4px}
+.segs{display:inline-flex;gap:4px;background:#f1f5f9;padding:4px;border-radius:14px;flex-wrap:wrap}
+.seg{padding:7px 14px;border-radius:10px;font-size:13px;font-weight:700;color:#64748b;transition:.15s}
+.seg b{margin-left:4px;background:#e2e8f0;border-radius:999px;padding:0 7px;font-size:11px}
+.seg.on{background:#fff;color:#E11D2B;box-shadow:0 2px 8px -2px rgba(15,23,42,.15)}.seg.on b{background:#ffe4e6}
+.nav-tab{display:flex;gap:6px;align-items:center;padding:8px 14px;border-radius:999px;font-weight:700;font-size:13px;color:rgba(255,255,255,.85);white-space:nowrap;transition:.15s}
+.nav-tab:hover{background:rgba(255,255,255,.16)}.nav-tab.on{background:#fff;color:#E11D2B;box-shadow:0 6px 16px -6px rgba(0,0,0,.35)}
+.nav-tab svg{width:16px;height:16px}
+.btn-book{background:#fff;color:#E11D2B;font-weight:800;padding:9px 16px;border-radius:14px;box-shadow:0 8px 18px -8px rgba(0,0,0,.45);transition:.15s;white-space:nowrap}.btn-book:hover{transform:translateY(-1px)}
+.avatar{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#f43f5e,#E11D2B);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;flex-shrink:0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#E11D2B!important;box-shadow:0 0 0 3px rgba(225,29,43,.12)}
+#bookingModal>div{border-radius:28px;border:0}
+#singleBookingForm input,#singleBookingForm textarea,#singleBookingForm select{border-radius:12px;background:#f8fafc}
+.rchip{position:relative}.rchip input{position:absolute;opacity:0}
+.rchip span{display:inline-flex;gap:5px;align-items:baseline;padding:6px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#fff;font-weight:700;font-size:12px;cursor:pointer;transition:.15s}
+.rchip span small{font-weight:500;color:#94a3b8;font-size:10px}
+.rchip input:checked+span{background:#E11D2B;color:#fff;border-color:#E11D2B;box-shadow:0 4px 12px -4px rgba(225,29,43,.6)}.rchip input:checked+span small{color:#fecdd3}
+.tchip{display:flex;flex-direction:column;align-items:center;padding:8px;border-radius:14px;border:1px solid #e2e8f0;background:#fff;font-weight:700;font-size:12px;transition:.15s}
+.tchip small{font-weight:500;color:#94a3b8;font-size:11px}.tchip.on{background:#fff1f2;border-color:#E11D2B;color:#E11D2B}
+.bar{position:absolute;pointer-events:auto;cursor:grab;border-radius:12px;padding:6px 10px;font-size:11px;line-height:1.3;display:flex;flex-direction:column;justify-content:center;overflow:hidden;z-index:5;box-shadow:0 6px 14px -6px rgba(15,23,42,.45);transition:transform .15s}
+.bar:active{cursor:grabbing}
+.bar:hover{transform:translateY(-1px);z-index:6}
+.bar-ok{background:linear-gradient(135deg,#f43f5e,#E11D2B);color:#fff}
+.bar-setup{background:linear-gradient(135deg,#64748b,#475569);color:#fff;border:1px solid #94a3b8}
+.bar-pend{background:repeating-linear-gradient(45deg,#fef3c7,#fef3c7 8px,#fde68a 8px,#fde68a 16px);color:#78350f;border:1px dashed #f59e0b}
+.bar-merge{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border:2px solid #c4b5fd}
+.drop-over{background-color:rgba(225,29,43,.12)!important;outline:2px dashed #E11D2B;outline-offset:-2px}
+.chip-merge{margin-top:4px;align-self:flex-start;background:rgba(255,255,255,.25);border-radius:999px;padding:1px 8px;font-weight:700}
+.bar-pend .chip-merge{background:rgba(120,53,15,.12)}
+.now-line{position:absolute;top:0;bottom:0;width:2px;background:#0ea5e9;z-index:4}
+.lbl-link{border-left:3px solid #8b5cf6}
+.lg{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}.lg-ok{background:#E11D2B}.lg-setup{background:#64748b}.lg-pend{background:#fbbf24}.lg-merge{background:#7c3aed}
+.room-card{border-radius:20px;padding:14px;background:#fff;border:1px solid #e5e7eb;cursor:pointer;transition:.18s;position:relative;overflow:hidden}
+.room-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.room-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px -14px rgba(15,23,42,.35)}
+.rc-emerald{--c:#10b981;background:#f0fdf9}.rc-rose{--c:#e11d2b;background:#fff5f5}.rc-amber{--c:#f59e0b;background:#fffbeb}.rc-violet{--c:#7c3aed;background:#f5f3ff}.rc-slate{--c:#64748b;background:#f1f5f9}
+.pill{font-size:10px;font-weight:800;padding:3px 10px;border-radius:999px;color:#fff;white-space:nowrap}
+.pill-emerald{background:#10b981}.pill-rose{background:#e11d2b}.pill-amber{background:#f59e0b}.pill-violet{background:#7c3aed}.pill-slate{background:#64748b}
+.nav-tab.hidden{display:none!important}
+#tab-admin table thead th{position:sticky;top:0;background:#0f172a;color:#ffffff;z-index:2}
+.tagchip{position:relative}.tagchip input{position:absolute;opacity:0}
+.tagchip span{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:2px solid #e2e8f0;background:#fff;font-weight:700;font-size:12px;cursor:pointer}
+.tagchip span i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.tagchip input:checked+span{background:var(--c);border-color:var(--c);color:#fff}.tagchip input:checked+span i{background:#fff!important}
+</style>
 </head>
-<body class="bg-gray-100 min-h-screen text-gray-800 antialiased flex flex-col justify-between">
+<body class="text-slate-800 min-h-screen sm:h-screen flex flex-col sm:overflow-hidden">
 
-  <!-- Sticky Top Header -->
-  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
-    <div class="max-w-xl mx-auto px-4 py-3 flex items-center justify-between">
-      
-      <!-- Left: AirAsia Logo -->
-      <div class="flex items-center space-x-2.5">
-        <img 
-          src="https://upload.wikimedia.org/wikipedia/commons/f/f5/AirAsia_New_Logo.svg" 
-          alt="AirAsia" 
-          class="h-8 md:h-9 w-auto object-contain"
-          onerror="this.style.display='none'; document.getElementById('logoFallback').classList.remove('hidden');"
-        />
-        <div id="logoFallback" class="hidden items-center">
-          <span class="inline-flex items-center justify-center bg-[#E52B20] text-white font-black text-lg px-2.5 py-0.5 rounded-full tracking-tighter">airasia</span>
+  <!-- ========================================== -->
+  <!-- 1. LOGIN OVERLAY (GOOGLE AUTH)             -->
+  <!-- ========================================== -->
+  <div id="loginScreen" class="fixed inset-0 bg-slate-900 z-[100] flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden text-center">
+      <div class="bg-aaRed p-7 text-white">
+        <div class="w-16 h-16 bg-white text-aaRed rounded-2xl flex items-center justify-center text-3xl font-black mx-auto shadow-lg mb-3">AAA</div>
+        <h2 class="text-xl font-bold">Asia Aviation Academy</h2>
+        <p class="text-sm text-red-100 mt-1">ระบบจองห้องเรียนและอุปกรณ์</p>
+      </div>
+      <div class="p-6 sm:p-8 space-y-4 text-left">
+        <div class="text-[11px] bg-slate-50 text-slate-600 border border-slate-200 rounded-xl p-3 space-y-1">
+          <div class="font-bold text-slate-800">🔐 เข้าสู่ระบบด้วยบัญชี Google</div>
+          <div>• Master Account: <b>thaiairasia.academy@gmail.com</b></div>
+          <div>• บัญชีองค์กร: <b>@airasia.com</b> (หรือบัญชีที่ Super Admin อนุญาตในระบบ)</div>
         </div>
-        <span class="text-xs font-bold tracking-widest text-gray-400 uppercase border-l border-gray-300 pl-2.5">Thai AirAsia Academy</span>
-      </div>
-
-      <!-- Right: Language Switcher Toggle -->
-      <div class="flex items-center bg-gray-100 p-1 rounded-full border border-gray-200">
-        <button 
-          id="btnTh" 
-          type="button" 
-          onclick="setLanguage('th')" 
-          class="px-2.5 py-1 text-xs font-semibold rounded-full transition-all duration-200 bg-[#E52B20] text-white shadow-sm">
-          TH
+        <button type="button" onclick="signInWithGoogle()" class="w-full bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-bold py-3 px-4 rounded-xl shadow-sm flex items-center justify-center gap-3 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.54-1.14 2.85-2.4 3.72v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.22z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+          </svg>
+          <span>Sign in with Google</span>
         </button>
-        <button 
-          id="btnEn" 
-          type="button" 
-          onclick="setLanguage('en')" 
-          class="px-2.5 py-1 text-xs font-semibold rounded-full transition-all duration-200 text-gray-600 hover:text-black">
-          EN
-        </button>
+        <div id="loginStatusText" class="text-xs text-center text-slate-400"></div>
       </div>
-
     </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 2. TOP NAVBAR -->
+  <!-- ========================================== -->
+  <header class="bg-gradient-to-r from-aaRed via-rose-600 to-rose-700 text-white shadow-lg z-40 shrink-0 hidden" id="mainHeader">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-4 pt-3 pb-2 flex items-center justify-between gap-2 flex-wrap">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white text-aaRed grid place-items-center font-black shadow-inner shrink-0">AAA</div>
+        <div class="min-w-0"><h1 class="font-extrabold text-base sm:text-lg leading-tight truncate">ระบบจองห้องเรียน</h1><p class="text-[11px] text-red-100 truncate" id="userRoleDisplay"></p></div>
+      </div>
+      <div class="flex items-center gap-1.5 sm:gap-2 relative">
+        <button type="button" onclick="toggleNotifPanel()" class="relative p-2.5 rounded-xl bg-black/15 hover:bg-black/25 text-white transition" title="การแจ้งเตือน">
+          <i data-lucide="bell" class="w-4 h-4"></i>
+          <span id="notifBadge" class="hidden absolute -top-1 -right-1 bg-amber-400 text-slate-900 text-[10px] font-extrabold rounded-full min-w-[18px] h-[18px] px-1 flex items-center justify-center shadow">0</span>
+        </button>
+        <button onclick="openBookingModal()" class="btn-book text-xs sm:text-sm">＋ จองห้อง</button>
+        <button onclick="handleLogout()" class="px-3 py-2 rounded-xl bg-black/15 hover:bg-black/25 text-xs font-bold transition">ออก</button>
+
+        <!-- NOTIFICATION POPOVER -->
+        <div id="notifPanel" class="hidden fixed sm:absolute right-3 sm:right-0 top-16 sm:top-12 w-[calc(100vw-24px)] max-w-sm sm:w-96 bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 z-50 overflow-hidden">
+          <div class="px-4 py-3 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+            <span class="font-extrabold text-sm text-slate-800">🔔 การแจ้งเตือนของฉัน</span>
+            <button type="button" onclick="markAllNotifsRead()" class="text-[11px] font-bold text-aaRed hover:underline">ทำเครื่องหมายว่าอ่านแล้ว</button>
+          </div>
+          <div id="notifList" class="max-h-80 overflow-y-auto custom-scrollbar divide-y divide-slate-100 text-xs"></div>
+        </div>
+      </div>
+    </div>
+    <nav class="max-w-[1600px] mx-auto px-3 sm:px-4 pb-3 flex gap-1.5 sm:gap-2 overflow-x-auto custom-scrollbar">
+      <button onclick="switchTab('tab-timeline')" id="btn-tab-timeline" class="nav-tab "><i data-lucide="calendar-range"></i>ตารางเวลา</button>
+      <button onclick="switchTab('tab-floor')" id="btn-tab-floor" class="nav-tab "><i data-lucide="layout-grid"></i>สถานะห้อง</button>
+      <button onclick="switchTab('tab-instructor')" id="btn-tab-instructor" class="nav-tab hidden"><i data-lucide="search"></i>พิกัดค้นหา</button>
+      <button onclick="switchTab('tab-mine')" id="btn-tab-mine" class="nav-tab "><i data-lucide="receipt"></i>การจองของฉัน</button>
+      <button onclick="switchTab('tab-admin')" id="btn-tab-admin" class="nav-tab hidden"><i data-lucide="settings"></i>จัดการระบบ <span id="pendBadge" class="hidden bg-amber-400 text-slate-900 text-[10px] font-extrabold rounded-full px-1.5">0</span></button>
+    </nav>
   </header>
 
-  <!-- Main Container -->
-  <main class="max-w-xl mx-auto w-full px-4 py-6 md:py-10 flex-grow">
-    
-    <!-- Registration Card -->
-    <div class="bg-white rounded-3xl shadow-xl border border-gray-200/80 overflow-hidden">
+  <!-- ========================================== -->
+  <!-- 3. MAIN CONTENT (TABS) -->
+  <!-- ========================================== -->
+  <main class="flex-1 overflow-y-auto sm:overflow-hidden bg-slate-50 relative hidden" id="mainContent">
+    <div class="max-w-[1600px] mx-auto min-h-full sm:h-full p-2.5 sm:p-4 relative">
       
-      <!-- Red Accent Bar -->
-      <div class="h-2.5 bg-[#E52B20] w-full"></div>
-
-      <!-- Form Section -->
-      <section id="formSection" class="p-6 md:p-8">
-        <div class="mb-6">
-          <span class="inline-block text-xs font-bold tracking-wider uppercase text-[#E52B20] bg-red-50 border border-red-100 px-3 py-1 rounded-full mb-2" id="badgeText">
-            Thai AirAsia Academy
-          </span>
-          <h1 class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight" id="headerTitle">
-            ลงทะเบียนรับรายละเอียดโปรแกรม
-          </h1>
-          <p class="text-sm text-gray-500 mt-1.5 leading-relaxed" id="headerSubtitle">
-            กรอกข้อมูลสั้น ๆ เพื่อดูรายละเอียดโปรแกรมเบื้องต้นของ Thai AirAsia Academy
-          </p>
-        </div>
-
-        <form id="leadForm" class="space-y-4">
+      <!-- TAB 1: GANTT CHART TIMELINE -->
+      <section id="tab-timeline" class="tab-content min-h-[520px] sm:h-full flex flex-col bg-white rounded-2xl shadow-sm border border-slate-200 p-0 hidden overflow-hidden">
+        <div class="flex flex-wrap justify-between items-center bg-white p-3 sm:p-4 border-b border-slate-100 shrink-0 gap-3">
+          <div>
+            <h2 class="font-bold text-base sm:text-lg text-slate-800 flex items-center gap-2"><i data-lucide="align-left" class="text-aaRed w-5 h-5"></i> ตารางเวลาและทรัพยากร</h2>
+            <div class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-500 mt-1"><span><i class="lg lg-ok"></i>ยืนยันแล้ว</span><span><i class="lg lg-setup"></i>เปิดเซตอัพอย่างเดียว</span><span><i class="lg lg-pend"></i>รออนุมัติ</span><span><i class="lg lg-merge"></i>รวมห้องเชื่อมต่อ</span><span>👆 คลิกช่องว่างเพื่อจอง · คลิกแถบเพื่อดูดีเทล · ลากข้ามห้องเพื่อย้าย</span></div>
+          </div>
           
-          <!-- Full Name -->
-          <div>
-            <label for="fullname" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1" id="labelFullname">
-              ชื่อ - นามสกุล <span class="text-[#E52B20]">*</span>
-            </label>
-            <input 
-              type="text" 
-              id="fullname" 
-              name="fullname" 
-              required
-              placeholder="สมชาย ใจดี" 
-              class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E52B20] focus:border-transparent transition"
-            >
-          </div>
-
-          <!-- Email -->
-          <div>
-            <label for="email" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1" id="labelEmail">
-              อีเมล (สำหรับรับรายละเอียดโปรแกรม) <span class="text-[#E52B20]">*</span>
-            </label>
-            <input 
-              type="email" 
-              id="email" 
-              name="email" 
-              autocomplete="email"
-              required
-              placeholder="example@gmail.com" 
-              class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E52B20] focus:border-transparent transition"
-            >
-          </div>
-
-          <!-- Phone Number -->
-          <div>
-            <label for="phone" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1" id="labelPhone">
-              เบอร์โทรศัพท์ <span class="text-[#E52B20]">*</span>
-            </label>
-            <input 
-              type="tel" 
-              id="phone" 
-              name="phone" 
-              inputmode="numeric"
-              pattern="[0-9]{9,10}"
-              required
-              placeholder="0812345678" 
-              class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E52B20] focus:border-transparent transition"
-            >
-          </div>
-
-          <!-- Institution / Organization -->
-          <div>
-            <label for="organization" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1" id="labelOrg">
-              สถาบัน / องค์กร <span class="text-[#E52B20]">*</span>
-            </label>
-            <input 
-              type="text" 
-              id="organization" 
-              name="organization" 
-              required
-              placeholder="ระบุชื่อสถาบัน มหาวิทยาลัย หรือองค์กรของคุณ" 
-              class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E52B20] focus:border-transparent transition"
-            >
-          </div>
-
-          <!-- Minimal Checklist (Multiple Choice Without Bulky Boxes) -->
-          <div class="pt-2">
-            <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-2.5" id="labelCourse">
-              สนใจโปรแกรมใดบ้าง? (เลือกได้มากกว่า 1 ข้อ) <span class="text-[#E52B20]">*</span>
-            </label>
-            
-            <div class="space-y-3" id="programsContainer">
-              
-              <!-- Option 1: AirAsia Visit -->
-              <label class="group flex items-start space-x-3 cursor-pointer select-none">
-                <input 
-                  type="checkbox" 
-                  name="programs" 
-                  value="AirAsia Visit — ศึกษาดูงานด้านการบิน" 
-                  class="mt-1 h-4 w-4 rounded border-gray-300 text-[#E52B20] focus:ring-[#E52B20] focus:ring-offset-0 transition cursor-pointer"
-                >
-                <div class="flex-1 text-sm">
-                  <span class="font-medium text-gray-800 group-hover:text-[#E52B20] transition duration-150 block" id="optVisitTitle">
-                    ✈️ AirAsia Visit
-                  </span>
-                  <span class="text-xs text-gray-500 block mt-0.5" id="optVisitDesc">
-                    ศึกษาดูงานด้านการบิน
-                  </span>
-                </div>
-              </label>
-
-              <!-- Option 2: Behind the Sky -->
-              <label class="group flex items-start space-x-3 cursor-pointer select-none">
-                <input 
-                  type="checkbox" 
-                  name="programs" 
-                  value="Behind the Sky — เปิดประสบการณ์เบื้องหลังการทำงานด้านการบิน" 
-                  class="mt-1 h-4 w-4 rounded border-gray-300 text-[#E52B20] focus:ring-[#E52B20] focus:ring-offset-0 transition cursor-pointer"
-                >
-                <div class="flex-1 text-sm">
-                  <span class="font-medium text-gray-800 group-hover:text-[#E52B20] transition duration-150 block" id="optBehindTitle">
-                    ⚙️ Behind the Sky
-                  </span>
-                  <span class="text-xs text-gray-500 block mt-0.5" id="optBehindDesc">
-                    เปิดประสบการณ์เบื้องหลังการทำงานด้านการบิน
-                  </span>
-                </div>
-              </label>
-
-              <!-- Option 3: Safety Evacuation -->
-              <label class="group flex items-start space-x-3 cursor-pointer select-none">
-                <input 
-                  type="checkbox" 
-                  name="programs" 
-                  value="Safety Evacuation — เรียนรู้การอพยพฉุกเฉิน" 
-                  class="mt-1 h-4 w-4 rounded border-gray-300 text-[#E52B20] focus:ring-[#E52B20] focus:ring-offset-0 transition cursor-pointer"
-                >
-                <div class="flex-1 text-sm">
-                  <span class="font-medium text-gray-800 group-hover:text-[#E52B20] transition duration-150 block" id="optSafetyTitle">
-                    🦺 Safety Evacuation
-                  </span>
-                  <span class="text-xs text-gray-500 block mt-0.5" id="optSafetyDesc">
-                    เรียนรู้การอพยพฉุกเฉิน
-                  </span>
-                </div>
-              </label>
-
-              <!-- Option 4: Soft Skills -->
-              <label class="group flex items-start space-x-3 cursor-pointer select-none">
-                <input 
-                  type="checkbox" 
-                  name="programs" 
-                  value="Soft Skills — พัฒนาทักษะการทำงาน" 
-                  class="mt-1 h-4 w-4 rounded border-gray-300 text-[#E52B20] focus:ring-[#E52B20] focus:ring-offset-0 transition cursor-pointer"
-                >
-                <div class="flex-1 text-sm">
-                  <span class="font-medium text-gray-800 group-hover:text-[#E52B20] transition duration-150 block" id="optSoftTitle">
-                    💬 Soft Skills
-                  </span>
-                  <span class="text-xs text-gray-500 block mt-0.5" id="optSoftDesc">
-                    พัฒนาทักษะการทำงาน
-                  </span>
-                </div>
-              </label>
-
-              <!-- Option 5: Overview -->
-              <label class="group flex items-start space-x-3 cursor-pointer select-none">
-                <input 
-                  type="checkbox" 
-                  name="programs" 
-                  value="ขอรับภาพรวมโปรแกรมทั้งหมดก่อน" 
-                  class="mt-1 h-4 w-4 rounded border-gray-300 text-[#E52B20] focus:ring-[#E52B20] focus:ring-offset-0 transition cursor-pointer"
-                >
-                <div class="flex-1 text-sm">
-                  <span class="font-medium text-gray-800 group-hover:text-[#E52B20] transition duration-150 block" id="optOverviewTitle">
-                    📋 ขอรับภาพรวมโปรแกรมทั้งหมดก่อน
-                  </span>
-                </div>
-              </label>
-
-              <!-- Option 6: Others -->
-              <label class="group flex items-start space-x-3 cursor-pointer select-none">
-                <input 
-                  type="checkbox" 
-                  id="chkOther" 
-                  name="programs" 
-                  value="Others" 
-                  onchange="toggleOtherInput(this.checked)" 
-                  class="mt-1 h-4 w-4 rounded border-gray-300 text-[#E52B20] focus:ring-[#E52B20] focus:ring-offset-0 transition cursor-pointer"
-                >
-                <div class="flex-1 text-sm">
-                  <span class="font-medium text-gray-800 group-hover:text-[#E52B20] transition duration-150 block" id="optOtherTitle">
-                    📝 อื่น ๆ โปรดระบุ
-                  </span>
-                </div>
-              </label>
-
+          <div class="flex flex-wrap gap-2 sm:gap-3 items-center w-full sm:w-auto">
+            <!-- SMART DATE NAVIGATOR -->
+            <div class="flex items-center bg-white border border-slate-300 rounded-lg px-2 py-1 shadow-sm">
+              <button onclick="changeDate(-1)" class="p-1 hover:bg-slate-100 rounded text-slate-600 transition" title="ย้อนกลับ"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+              <input type="date" id="timelineDate" onchange="syncDate(this.value)" class="sync-date bg-transparent text-slate-800 text-xs sm:text-sm font-bold focus:outline-none cursor-pointer text-center w-28 sm:w-32 mx-1" />
+              <button onclick="changeDate(1)" class="p-1 hover:bg-slate-100 rounded text-slate-600 transition" title="ถัดไป"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
             </div>
 
-            <!-- Other Input Field (Revealed smoothly) -->
-            <div id="otherCourseField" class="hidden mt-2.5 pl-7">
-              <input 
-                type="text" 
-                id="otherCourse" 
-                name="otherCourse" 
-                placeholder="ระบุโปรแกรมหรือหัวข้อที่สนใจ..." 
-                class="w-full px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-300 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E52B20] focus:border-transparent transition"
-              >
+            <!-- VIEW MODE & FILTER -->
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs sm:text-sm font-bold text-slate-700">มุมมอง:</span>
+              <select id="timelineViewMode" onchange="renderTimeline()" class="bg-aaRed text-white rounded-lg px-3 py-1.5 text-xs sm:text-sm font-bold shadow-sm outline-none cursor-pointer">
+                <option value="DAILY">รายวัน (Daily)</option>
+                <option value="WEEKLY">รายสัปดาห์ (7 Days)</option>
+                <option value="MONTHLY">รายเดือน (เลื่อนต่อได้)</option>
+                <option value="YEARLY">รายปี</option>
+              </select>
             </div>
             
-            <p id="checkboxValidationMsg" class="hidden text-xs text-[#E52B20] mt-2 font-medium"></p>
+            <select id="timelineFilter" onchange="renderTimeline()" class="bg-slate-200 text-slate-800 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-bold outline-none cursor-pointer">
+              <option value="ALL">ดูทุกโซน</option>
+              <option value="BLDA-F1">ชั้น 1</option>
+              <option value="BLDA-F2">ชั้น 2</option>
+              <option value="BLDA-F3">ชั้น 3</option>
+              <option value="BLDB">อาคาร บี</option>
+              <option value="BLDCDF">Plearn / Pool / Cafeteria</option>
+            </select>
           </div>
-
-          <!-- PDPA Consent -->
-          <div class="pt-3 border-t border-gray-100">
-            <label class="flex items-start space-x-3 cursor-pointer select-none">
-              <input 
-                type="checkbox" 
-                id="pdpaConsent" 
-                required 
-                class="mt-1 h-4 w-4 rounded border-gray-300 text-[#E52B20] focus:ring-[#E52B20]"
-              >
-              <span class="text-xs text-gray-500 leading-relaxed" id="pdpaText">
-                ข้าพเจ้ายินยอมให้ Thai AirAsia Academy เก็บรวบรวมและใช้ข้อมูลติดต่อนี้ เพื่อส่งโบรชัวร์และติดต่อแจ้งข้อเสนอพิเศษตามนโยบายความเป็นส่วนตัว
-              </span>
-            </label>
-          </div>
-
-          <!-- Submit Button -->
-          <div class="pt-3">
-            <button 
-              type="submit" 
-              id="submitBtn" 
-              class="w-full flex items-center justify-center space-x-2 bg-[#E52B20] hover:bg-red-700 active:scale-[0.99] text-white font-medium py-3.5 px-6 rounded-xl shadow-lg shadow-red-500/25 transition duration-200 disabled:opacity-70 disabled:cursor-not-allowed"
-            >
-              <span id="btnText">ลงทะเบียนและดูรายละเอียด</span>
-              <svg id="btnSpinner" class="hidden animate-spin h-5 w-5 text-white ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-              </svg>
-            </button>
-          </div>
-
-          <div id="errorMessage" class="hidden p-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-700 text-center"></div>
-
-        </form>
+        </div>
+        
+        <div class="flex-1 overflow-x-auto overflow-y-auto custom-scrollbar relative" id="timelineContainer"></div>
       </section>
 
-      <!-- Thank You / Success Section -->
-      <section id="successSection" class="hidden p-8 text-center space-y-6">
-        <div class="w-16 h-16 bg-red-50 border border-red-100 rounded-full flex items-center justify-center mx-auto shadow-sm">
-          <svg class="w-8 h-8 text-[#E52B20]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
-          </svg>
+      <!-- TAB 2: FLOOR MAP DASHBOARD -->
+      <section id="tab-floor" class="tab-content min-h-[520px] sm:h-full flex flex-col bg-white rounded-2xl shadow-sm border border-slate-200 p-3 sm:p-4 hidden">
+        <div class="flex flex-wrap justify-between items-center mb-4 border-b border-slate-100 pb-3 gap-3">
+          <div>
+            <h2 class="font-bold text-base sm:text-lg text-slate-800 flex items-center gap-2"><i data-lucide="map" class="text-aaRed w-5 h-5"></i> Floor Map Dashboard</h2>
+            <p class="text-xs text-slate-500">แตะห้องที่ว่างเพื่อจองได้ทันที · แตะห้องที่ใช้งานเพื่อดูรายละเอียด · ซิงค์กับตารางเวลาแบบเรียลไทม์</p>
+          </div>
+          <div class="flex flex-wrap gap-2 sm:gap-3 items-center w-full sm:w-auto">
+            <div class="flex items-center bg-white border border-slate-300 rounded-lg px-2 py-1 shadow-sm">
+              <button onclick="changeDate(-1)" class="p-1 hover:bg-slate-100 rounded text-slate-600 transition"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+              <input type="date" onchange="syncDate(this.value)" class="sync-date bg-transparent text-slate-800 text-xs sm:text-sm font-bold focus:outline-none cursor-pointer text-center w-28 sm:w-32 mx-1" />
+              <button onclick="changeDate(1)" class="p-1 hover:bg-slate-100 rounded text-slate-600 transition"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+            </div>
+            <div class="flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl flex-wrap">
+              <span class="text-xs font-bold px-1 text-slate-500">เช็คช่วงเวลา:</span>
+              <span class="text-[11px] font-bold text-slate-600">เริ่มต้น</span>
+              <input type="time" id="mapStartTime" value="09:00" onchange="renderFloorMap()" class="border-0 bg-white rounded px-2 py-1 text-xs font-bold shadow-sm outline-none" />
+              <span class="text-[11px] font-bold text-slate-600">สิ้นสุด</span>
+              <input type="time" id="mapEndTime" value="18:00" onchange="renderFloorMap()" class="border-0 bg-white rounded px-2 py-1 text-xs font-bold shadow-sm outline-none" />
+            </div>
+          </div>
+        </div>
+        <div class="flex-1 overflow-y-auto custom-scrollbar pr-1 sm:pr-2 space-y-6" id="floorMapContainer"></div>
+      </section>
+
+      <!-- TAB 4: SEARCH LOCATOR / INSTRUCTOR LOCATOR (SUPER ADMIN ONLY) -->
+      <section id="tab-instructor" class="tab-content min-h-[520px] sm:h-full flex flex-col bg-white hidden overflow-hidden"><div class="page-hd"><div><h2><i data-lucide="search" class="text-aaRed w-5 h-5"></i>พิกัดค้นหา</h2><p>ค้นหาพิกัดครูผู้สอน แผนก หลักสูตร หรือห้องเรียน (เฉพาะ Super Admin)</p></div><div class="flex gap-2 sm:gap-3 flex-wrap items-center w-full sm:w-auto"><div class="datebox"><button onclick="changeDate(-1)" class="p-1.5 hover:bg-white rounded-lg"><i data-lucide="chevron-left" class="w-4 h-4"></i></button><input type="date" onchange="syncDate(this.value)" class="sync-date bg-transparent text-xs sm:text-sm font-bold w-28 sm:w-32 text-center outline-none"/><button onclick="changeDate(1)" class="p-1.5 hover:bg-white rounded-lg"><i data-lucide="chevron-right" class="w-4 h-4"></i></button></div><input type="text" id="searchInstructor" oninput="renderInstructors()" placeholder="🔍 ค้นหาครู, แผนก, หลักสูตร, ห้อง..." class="border border-slate-200 bg-slate-50 rounded-xl px-3.5 py-2 text-xs sm:text-sm flex-1 sm:w-64"/></div></div><div class="flex-1 overflow-y-auto custom-scrollbar p-3 sm:p-4 bg-slate-50/60" id="instructorList"></div></section>
+
+      <section id="tab-mine" class="tab-content min-h-[520px] sm:h-full flex flex-col bg-white hidden overflow-hidden"><div class="page-hd"><div><h2><i data-lucide="receipt" class="text-aaRed w-5 h-5"></i>การจองของฉัน</h2><p>ดูสถานะ กดดูดีเทล หรือยกเลิกรายการที่คุณจองไว้</p></div><div class="segs" id="mineTabs"></div></div><div class="flex-1 overflow-y-auto custom-scrollbar p-3 sm:p-4 bg-slate-50/60" id="mineList"></div></section>
+
+      <!-- TAB 5: SUPER ADMIN / ADMIN (Scrollable) -->
+      <section id="tab-admin" class="tab-content min-h-[520px] sm:h-full flex flex-col gap-4 hidden overflow-y-auto custom-scrollbar p-2">
+        
+        <div class="segs self-start shrink-0" id="admTabs">
+          <button class="seg on" onclick="admTab('q')">🔔 คิวอนุมัติ & Account<b id="qCnt">0</b></button>
+          <button class="seg" onclick="admTab('b')">🔁 สร้างคลาสระยะยาว</button>
+          <button class="seg" onclick="admTab('d')">🗄️ ฐานข้อมูล</button>
+          <button class="seg" onclick="admTab('h')">🕘 History ย้ายห้อง</button>
+          <button id="btnAdmRooms" class="seg hidden" onclick="admTab('r')">🏢 จัดการห้อง & CCTR</button>
         </div>
 
-        <div class="space-y-2">
-          <h2 class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight" id="successTitle">
-            ขอบคุณสำหรับการลงทะเบียน
-          </h2>
-          <p class="text-sm text-gray-600 max-w-sm mx-auto leading-relaxed" id="successSubtitle">
-            กดปุ่มด้านล่างเพื่อเปิดดูรายละเอียดโปรแกรมของ Thai AirAsia Academy
-          </p>
+        <div id="adm-q" class="grid grid-cols-1 lg:grid-cols-2 gap-4 shrink-0">
+          <div id="accountAdminCard" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-col min-h-[380px]">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="font-bold text-slate-800 flex items-center gap-2"><i data-lucide="shield" class="w-4 h-4 text-aaRed"></i> จัดการ Account & สิทธิ์การเข้าใช้งาน</h3>
+              <label class="flex items-center gap-1.5 text-xs bg-slate-100 px-2.5 py-1 rounded-lg font-bold text-slate-700 cursor-pointer" title="อนุญาตให้เมล @airasia.com เข้าได้อัตโนมัติ">
+                <input type="checkbox" id="allowAirasiaDomain" checked onchange="toggleAirasiaDomain(this.checked)" class="rounded text-aaRed"/>
+                <span>อนุญาต @airasia.com</span>
+              </label>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 mb-3">
+              <input id="uName" placeholder="ชื่อผู้ใช้" class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs sm:col-span-2"/>
+              <input id="uEmail" type="email" placeholder="อีเมล Google (เช่น name@airasia.com)" class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs sm:col-span-2"/>
+              <select id="uRole" class="border border-slate-300 rounded-lg px-2 py-1.5 text-xs bg-slate-50 font-bold sm:col-span-1">
+                <option value="USER">👤 User</option>
+                <option value="ADMIN">🛡️ Admin</option>
+                <option value="SUPER_ADMIN">👑 Super Admin</option>
+              </select>
+              <select id="uAccess" class="border border-slate-300 rounded-lg px-2 py-1.5 text-xs bg-slate-50 font-bold sm:col-span-1">
+                <option value="ALLOW">✅ เข้าได้ (ALLOW)</option>
+                <option value="DENY">⛔ ปฏิเสธ (DENY)</option>
+              </select>
+              <button type="button" onclick="addUser()" class="sm:col-span-2 bg-slate-800 hover:bg-slate-900 text-white px-4 py-1.5 rounded-lg text-xs font-bold transition">บันทึก Account / สิทธิ์</button>
+            </div>
+            <div id="adminEmailList" class="flex flex-col gap-2 overflow-y-auto custom-scrollbar flex-1"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-sm border-2 border-amber-200 p-4 flex flex-col min-h-[380px]">
+            <h3 class="font-bold text-slate-800 mb-2 flex items-center gap-2"><i data-lucide="bell" class="w-4 h-4 text-amber-600"></i> คิวรออนุมัติ (Approval Inbox)</h3>
+            <div id="approvalQueueList" class="overflow-y-auto custom-scrollbar flex-1 space-y-2"></div>
+          </div>
         </div>
 
-        <div class="pt-2">
-          <a 
-            id="canvaLinkBtn" 
-            href="#" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            class="inline-flex items-center justify-center space-x-2 w-full bg-[#E52B20] hover:bg-red-700 text-white font-medium py-3.5 px-6 rounded-xl shadow-lg shadow-red-500/25 transition duration-200 active:scale-[0.99]"
-          >
-            <span id="btnCanvaText">📖 เปิดดูรายละเอียดโปรแกรม</span>
-          </a>
+        <div id="adm-b" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-4 shrink-0">
+          <h3 class="font-bold text-slate-800 mb-2 flex items-center gap-2"><i data-lucide="repeat" class="w-4 h-4 text-aaRed"></i> เครื่องมือสร้างคลาสระยะยาว (Yearly Batch)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-6 gap-3 text-xs">
+            <div class="md:col-span-2"><label class="block font-bold">ชื่อคลาส *</label><input type="text" id="bTitle" class="w-full border rounded p-1.5" /></div>
+            
+            <div class="md:col-span-2 relative dropdown-container">
+              <label class="block font-bold">เลือกห้องเรียน *</label>
+              <div class="border rounded bg-white px-2 py-1 cursor-pointer h-[28px] flex items-center justify-between" onclick="document.getElementById('bRoomDrop').classList.toggle('hidden')">
+                <span id="bRoomLabel" class="truncate font-bold text-slate-600">คลิกเลือกห้อง...</span> <i data-lucide="chevron-down" class="w-3 h-3"></i>
+              </div>
+              <div id="bRoomDrop" class="absolute left-0 right-0 bg-white border shadow-lg mt-1 rounded p-2 max-h-48 overflow-y-auto hidden z-50"></div>
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block font-bold flex items-center gap-1"><input type="checkbox" id="bUseEq" onchange="toggleBatchEq()"> <span>ใช้อุปกรณ์ / Lab / Mock-up ด้วย (ระบุวันและเวลาแยกได้)</span></label>
+            </div>
+
+            <div><label class="block font-bold">วันเริ่ม *</label><input type="date" id="bDStart" onchange="syncBatchEqDefaults()" class="w-full border rounded p-1.5" /></div>
+            <div><label class="block font-bold">วันสิ้นสุด *</label><input type="date" id="bDEnd" onchange="syncBatchEqDefaults()" class="w-full border rounded p-1.5" /></div>
+            <div><label class="block font-bold">เวลาเริ่ม</label><input type="time" id="bTStart" value="09:00" onchange="syncBatchEqDefaults()" class="w-full border rounded p-1.5"/></div>
+            <div><label class="block font-bold">เวลาสิ้นสุด</label><input type="time" id="bTEnd" value="18:00" onchange="syncBatchEqDefaults()" class="w-full border rounded p-1.5"/></div>
+            <div><label class="block font-bold">ครูผู้สอน / ชื่อแผนก</label><input type="text" id="bInst" class="w-full border rounded p-1.5" /></div>
+            <div><label class="block font-bold">Cost Center</label><select id="bCC" class="w-full border rounded p-1.5 bg-white font-semibold"></select></div><div><label class="block font-bold">PAX</label><input type="number" min="0" id="bPax" class="w-full border rounded p-1.5" /></div>
+
+            <!-- BATCH EQUIPMENT / LAB PER-ITEM SCHEDULE ROWS -->
+            <div id="bEqContainer" class="hidden md:col-span-6 bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-700">🛠️ กำหนด Lab / Mock-up / อุปกรณ์ แบบละเอียด (ติ๊กเลือก + ใส่วันและเวลาแต่ละรายการ)</span>
+                <span id="bEqLabel" class="text-[11px] font-bold text-aaRed">ยังไม่เลือกรายการ</span>
+              </div>
+              <div id="bEqDrop" class="space-y-2 max-h-60 overflow-y-auto custom-scrollbar"></div>
+            </div>
+            
+            <div class="md:col-span-6 flex flex-col md:flex-row items-center justify-between gap-2 mt-1">
+              <div class="flex flex-wrap items-center gap-3 w-full md:w-1/2">
+                <input type="text" id="bNote" placeholder="Note / Requirement ระบุเพิ่มเติม..." class="flex-1 min-w-[200px] border rounded p-1.5" />
+                <label class="flex items-center gap-1.5 font-bold text-slate-700 bg-slate-100 px-2.5 py-1.5 rounded cursor-pointer">
+                  <input type="checkbox" id="bSetupOnly" class="rounded text-slate-600">
+                  <span>เปิดเซตอัพอย่างเดียว (สีเทา)</span>
+                </label>
+              </div>
+              <div class="flex gap-3 font-bold items-center text-[11px] flex-wrap">
+                <span>เรียน:</span>
+                <label><input type="checkbox" class="b-dow" value="1" checked> จ</label>
+                <label><input type="checkbox" class="b-dow" value="2" checked> อ</label>
+                <label><input type="checkbox" class="b-dow" value="3" checked> พ</label>
+                <label><input type="checkbox" class="b-dow" value="4" checked> พฤ</label>
+                <label><input type="checkbox" class="b-dow" value="5" checked> ศ</label>
+                <label><input type="checkbox" class="b-dow" value="6"> ส</label>
+                <label><input type="checkbox" class="b-dow" value="0"> อา</label>
+              </div>
+              <button onclick="createYearlyBatch()" class="bg-aaRed text-white px-6 py-1.5 rounded font-bold shadow hover:bg-aaDarkRed">สร้างเข้าฐานข้อมูล</button>
+            </div>
+          </div>
         </div>
+
+        <div id="adm-h" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-4 shrink-0">
+          <h3 class="font-bold text-slate-800 mb-2">🕘 ประวัติการย้ายห้อง (ใครเปลี่ยน / เมื่อไหร่ / จากห้องไหนไปห้องไหน)</h3>
+          <div class="overflow-x-auto"><table class="w-full text-xs text-left min-w-[640px]"><thead><tr class="bg-slate-800 text-white"><th class="p-2">เวลา</th><th class="p-2">ผู้ดำเนินการ</th><th class="p-2">รายการ</th><th class="p-2">ย้ายห้อง</th></tr></thead><tbody id="moveHistoryBody"></tbody></table></div>
+        </div>
+
+        <div id="adm-d" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 flex-1 flex flex-col overflow-hidden min-h-[400px]">
+          <div class="p-3 border-b border-slate-200 flex flex-wrap justify-between items-center bg-slate-50 shrink-0 gap-2">
+            <div>
+              <h3 class="font-bold text-slate-800 flex items-center gap-2"><i data-lucide="database" class="w-5 h-5 text-aaRed"></i> ตารางฐานข้อมูลการจองหลัก (แก้ Assign ห้องได้)</h3>
+            </div>
+            <div class="flex gap-2 items-center flex-wrap w-full sm:w-auto">
+              <input type="text" id="dbSearchFilter" oninput="renderDatabaseGrid()" placeholder="ค้นหาใน Database..." class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs flex-1 sm:w-64" />
+              <!-- Import/Export Tools -->
+              <input type="file" id="csvImportInput" accept=".csv" onchange="importDatabaseCSV(event)" class="hidden" />
+              <button onclick="document.getElementById('csvImportInput').click()" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm">Import CSV</button>
+              <button onclick="exportDatabaseCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm">Export CSV</button>
+              <button onclick="downloadTemplate()" class="bg-slate-700 hover:bg-slate-800 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm">โหลด Template</button>
+            </div>
+          </div>
+          <!-- WIDE TABLE CONTAINER -->
+          <div class="flex-1 overflow-x-auto overflow-y-auto custom-scrollbar">
+            <table class="w-full text-left border-collapse text-[11px] whitespace-nowrap min-w-[1460px]">
+              <thead class="bg-slate-900 text-white sticky top-0 z-10">
+                <tr>
+                  <th class="p-2.5 border-r border-slate-700 font-extrabold text-white">รหัสจอง</th>
+                  <th class="p-2.5 border-r border-slate-700 font-extrabold text-white">วันที่</th>
+                  <th class="p-2.5 border-r border-slate-700 font-extrabold text-white">เวลา</th>
+                  <th class="p-2.5 border-r border-slate-700 font-extrabold text-white">Assign ห้อง/อุปกรณ์</th>
+                  <th class="p-2.5 border-r border-slate-700 font-extrabold text-white w-48">ชื่อหลักสูตร</th>
+                  <th class="p-2.5 border-r border-slate-700 font-extrabold text-white">ครูผู้สอน / ชื่อแผนก</th>
+                  <th class="p-2.5 border-r border-slate-700 font-extrabold text-white">Cost Center</th>
+                  <th class="p-2.5 border-r border-slate-700 font-extrabold text-white">เบอร์โทร</th>
+                  <th class="p-2.5 border-r border-slate-700 font-extrabold text-white w-32">Note</th>
+                  <th class="p-2.5 border-r border-slate-700 font-extrabold text-white">สถานะ</th>
+                  <th class="p-2.5 text-center font-extrabold text-white">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="databaseGridBody" class="divide-y divide-slate-200 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SUPER ADMIN ROOM & COST CENTER MANAGER -->
+        <div id="adm-r" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-5 shrink-0">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+            <div class="font-bold text-sm text-slate-800">💼 จัดการตัวเลือก Cost Center (Dropdown)</div>
+            <div class="flex flex-wrap gap-2">
+              <input id="newCcCode" placeholder="รหัส/ชื่อ Cost Center เช่น CC-OPS-01" class="border rounded-lg px-3 py-1.5 text-xs bg-white flex-1 min-w-[200px]"/>
+              <button type="button" onclick="addCostCenterOption()" class="bg-slate-800 hover:bg-slate-900 text-white px-4 py-1.5 rounded-lg text-xs font-bold">＋ เพิ่ม Cost Center</button>
+            </div>
+            <div id="costCenterList" class="flex flex-wrap gap-1.5 pt-1"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-slate-800 flex items-center gap-2"><i data-lucide="building-2" class="w-5 h-5 text-aaRed"></i> จัดการห้อง / Lab / อุปกรณ์ (เพิ่ม · เรียงลำดับ · ซ่อน/แสดง)</h3>
+              <p class="text-xs text-slate-400">สามารถซ่อนห้องที่ถูกเช่าระยะยาว (เช่น เกิน 6 เดือน) ไม่ให้แสดงหน้าจองทั่วไปได้</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-6 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
+            <input id="newResName" placeholder="ชื่อห้อง/Lab/อุปกรณ์ *" class="border rounded-lg px-2.5 py-1.5 bg-white sm:col-span-2"/>
+            <select id="newResGroup" class="border rounded-lg px-2 py-1.5 bg-white font-bold">
+              <option value="BLDA-F1">ชั้น 1</option>
+              <option value="BLDA-F2">ชั้น 2</option>
+              <option value="BLDA-F3">ชั้น 3</option>
+              <option value="BLDB">อาคาร บี</option>
+              <option value="BLDCDF">Plearn / Pool / Cafeteria</option>
+            </select>
+            <select id="newResType" class="border rounded-lg px-2 py-1.5 bg-white font-bold">
+              <option value="room">ห้องเรียน / ห้องประชุม</option>
+              <option value="lab">Lab / Mock-up / อุปกรณ์</option>
+            </select>
+            <input id="newResCap" type="number" min="1" value="20" placeholder="ความจุ" class="border rounded-lg px-2 py-1.5 bg-white"/>
+            <input id="newResFurn" placeholder="รูปแบบ/เฟอร์นิเจอร์" class="border rounded-lg px-2 py-1.5 bg-white"/>
+            <button type="button" onclick="addNewResourceItem()" class="sm:col-span-6 bg-aaRed hover:bg-aaDarkRed text-white font-bold py-2 rounded-lg transition">＋ เพิ่มห้อง/รายการใหม่</button>
+          </div>
+
+          <div id="roomManagerList" class="space-y-2 max-h-[420px] overflow-y-auto custom-scrollbar"></div>
+        </div>
+
       </section>
 
     </div>
   </main>
 
-  <footer class="py-4 text-center text-xs text-gray-400">
-    © 2026 Thai AirAsia Academy. All rights reserved.
-  </footer>
+  <!-- ============================================== -->
+  <!-- 4. BOOKING MODAL (SEPARATE ROOM & LAB/EQ)      -->
+  <!-- ============================================== -->
+  <div id="bookingModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-2.5 sm:p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full overflow-hidden border border-slate-200 flex flex-col max-h-[95vh]">
+      <div class="bg-gradient-to-r from-aaRed to-rose-600 text-white px-5 sm:px-6 py-4 flex justify-between items-center shrink-0">
+        <div><h3 class="font-extrabold text-base sm:text-lg">จองห้องเรียน / Lab / อุปกรณ์</h3><p class="text-xs text-red-100" id="modalSub">เลือกห้อง วัน และเวลา</p></div>
+        <button onclick="closeBookingModal()" class="hover:text-red-200"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="singleBookingForm" onsubmit="submitModalBooking(event)" class="p-4 sm:p-5 space-y-4 overflow-y-auto custom-scrollbar text-sm flex-1">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">ชื่อหลักสูตร / กิจกรรม *</label>
+          <input type="text" id="modalTitle" required class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:border-aaRed focus:outline-none" />
+        </div>
 
+        <!-- SETUP ONLY TOGGLE (GRAY BAR FOR MONITOR ENERGY SAVING) -->
+        <div class="flex items-center justify-between bg-slate-100 px-3.5 py-2.5 rounded-xl border border-slate-200">
+          <label class="flex items-center gap-2 font-bold text-slate-700 cursor-pointer">
+            <input type="checkbox" id="modalSetupOnly" class="w-4 h-4 rounded text-slate-600">
+            <span>เปิดเซตอัพอย่างเดียว</span>
+          </label>
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-600"><i class="lg lg-setup"></i>แถบสีเทา</span>
+        </div>
+        
+        <!-- ROOM SELECT -->
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">เลือกห้องเรียน (Rooms) *</label>
+          <div class="border border-slate-200 rounded-2xl p-3 max-h-52 overflow-y-auto custom-scrollbar bg-slate-50" id="modalRoomList"></div>
+        </div>
+
+        <!-- LAB / MOCK-UP / EQUIPMENT SELECT -->
+        <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+          <label class="flex items-center gap-2 font-bold text-slate-700 cursor-pointer">
+            <input type="checkbox" id="modalUseEq" onchange="toggleModalEq()" class="w-4 h-4 rounded text-aaRed">
+            <span>ต้องการใช้ Lab - ระบุเวลาใช้แยกแต่ละรายการได้</span>
+          </label>
+          <div id="modalEqList" class="mt-2 border border-slate-300 rounded-2xl p-3 max-h-52 overflow-y-auto custom-scrollbar bg-white hidden"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+          <div class="sm:col-span-2"><label class="block font-bold text-slate-700 mb-1">วันที่ใช้งาน *</label><input type="date" id="modalDate" required class="w-full border border-slate-300 rounded-lg px-3 py-2" /></div>
+          <div class="sm:col-span-2"><label class="block font-bold text-slate-700 mb-1">เวลาลัด</label><div class="grid grid-cols-3 gap-2"><button type="button" class="tchip" data-s="09:00" data-e="18:00" onclick="setModalTime('09:00','18:00')">☀️ ทั้งวัน<small>09:00–18:00</small></button><button type="button" class="tchip" data-s="09:00" data-e="13:00" onclick="setModalTime('09:00','13:00')">🌅 เช้า<small>09:00–13:00</small></button><button type="button" class="tchip" data-s="14:00" data-e="18:00" onclick="setModalTime('14:00','18:00')">🌇 บ่าย<small>14:00–18:00</small></button></div></div>
+          <div><label class="block font-bold text-slate-700 mb-1">เวลาเริ่ม *</label><input type="time" id="modalStart" required value="09:00" class="w-full border border-slate-300 rounded-lg px-3 py-2" /></div>
+          <div><label class="block font-bold text-slate-700 mb-1">เวลาสิ้นสุด *</label><input type="time" id="modalEnd" required value="18:00" class="w-full border border-slate-300 rounded-lg px-3 py-2" /></div>
+          <div><label class="block font-bold text-slate-700 mb-1">ครูผู้สอน / ชื่อแผนก *</label><input type="text" id="modalInst" required placeholder="ระบุชื่อครู หรือชื่อแผนก" class="w-full border border-slate-300 rounded-lg px-3 py-2" /></div>
+          <div><label class="block font-bold text-slate-700 mb-1">Cost Center</label><select id="modalCC" class="w-full border border-slate-300 rounded-lg px-3 py-2 font-semibold"></select></div>
+          <div><label class="block font-bold text-slate-700 mb-1">จำนวนผู้เข้าอบรม (PAX)</label><input type="number" min="0" id="modalPax" class="w-full border border-slate-300 rounded-lg px-3 py-2" /></div>
+          <div><label class="block font-bold text-slate-700 mb-1">เบอร์โทร</label><input type="tel" id="modalPhone" class="w-full border border-slate-300 rounded-lg px-3 py-2" /></div>
+          <div class="sm:col-span-2"><label class="block font-bold text-slate-700 mb-1">อีเมลผู้จอง *</label><input type="email" id="modalEmail" required readonly class="w-full border border-slate-300 rounded-lg px-3 py-2 font-semibold text-aaRed bg-red-50" /></div>
+        </div>
+        
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Note / Requirement เพิ่มเติม</label>
+          <textarea id="modalNote" rows="2" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:border-aaRed focus:outline-none" placeholder="เช่น ขอโปรเจคเตอร์เพิ่ม, น้ำดื่ม 30 ขวด..."></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-4 border-t border-slate-200">
+          <button type="button" onclick="closeBookingModal()" class="px-5 py-2 rounded-lg border border-slate-300 font-bold hover:bg-slate-50">ยกเลิก</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-aaRed text-white font-bold hover:bg-aaDarkRed shadow">ยืนยันการจอง</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- 5. JAVASCRIPT ENGINE                           -->
+  <!-- ============================================== -->
   <script>
-    // ==========================================
-    // ⚙️ 1. CONFIGURATION
-    // ==========================================
-    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxRy68X2rX7EVsDeiWMpa5wZIgkiw0HHaUYdOY-Pt4VMXlpT0AjSSszX64FGrc8YHLP/exec';
-    const CANVA_BROCHURE_URL = 'https://thaiairasiaacademy.my.canva.site';
+    const DEFAULT_RESOURCES = [
+      // ชั้น 1
+      { id: 'BLDA-101', name: 'CLASSROOM 101', floorGroup: 'BLDA-F1', cap: 36, furn: 'โต๊ะหน้าขาว', type: 'room', hidden: false },
+      { id: 'BLDA-102', name: 'CLASSROOM 102', floorGroup: 'BLDA-F1', cap: 36, furn: 'โต๊ะหน้าขาว', type: 'room', hidden: false },
+      { id: 'BLDA-103', name: 'CLASSROOM 103', floorGroup: 'BLDA-F1', cap: 30, furn: 'โต๊ะหน้าขาว', type: 'room', hidden: false },
+      { id: 'BLDA-SAF', name: 'SAFETY LAB', floorGroup: 'BLDA-F1', cap: 32, furn: 'เก้าอี้เลคเชอร์', type: 'lab', hidden: false },
+      { id: 'BLDA-SEC', name: 'SECURITY LAB', floorGroup: 'BLDA-F1', cap: 30, furn: 'เบาะยาง', type: 'lab', hidden: false },
+      { id: 'BLDA-FAD', name: 'FIRST AID LAB', floorGroup: 'BLDA-F1', cap: 32, furn: 'เตียงพยาบาล', type: 'lab', hidden: false },
+      { id: 'BLDA-M320', name: 'A320 SERVICE MOCKUP', floorGroup: 'BLDA-F1', cap: 36, furn: 'Mock-up', type: 'lab', hidden: false },
+      { id: 'BLDA-M330', name: 'A330 SERVICE MOCKUP', floorGroup: 'BLDA-F1', cap: 40, furn: 'Mock-up', type: 'lab', hidden: false },
+      { id: 'BLDA-MT-F1', name: 'MEETING ROOM', floorGroup: 'BLDA-F1', cap: 12, furn: 'ห้องประชุม', type: 'room', hidden: false },
+      { id: 'BLDA-STS', name: 'STEP TO SUCCESS', floorGroup: 'BLDA-F1', cap: 40, furn: 'พื้นที่อบรม', type: 'room', hidden: false },
 
-    document.getElementById('canvaLinkBtn').setAttribute('href', CANVA_BROCHURE_URL);
+      // ชั้น 2
+      { id: 'BLDA-CONF', name: 'CONFERENCEROOM', floorGroup: 'BLDA-F2', cap: 19, furn: 'ห้องประชุม', type: 'room', hidden: false },
+      { id: 'BLDA-MT1', name: 'MEETING ROOM 1', floorGroup: 'BLDA-F2', cap: 8, furn: 'ห้องประชุม', type: 'room', hidden: false },
+      { id: 'BLDA-MT2', name: 'MEETING ROOM 2', floorGroup: 'BLDA-F2', cap: 6, furn: 'ห้องประชุม', type: 'room', hidden: false },
+      { id: 'BLDA-MMT1', name: 'MINI MEETING 1', floorGroup: 'BLDA-F2', cap: 4, furn: 'ห้องประชุมย่อย', type: 'room', hidden: false },
+      { id: 'BLDA-MMT2', name: 'MINI MEETING 2', floorGroup: 'BLDA-F2', cap: 4, furn: 'ห้องประชุมย่อย', type: 'room', hidden: false },
+      { id: 'BLDA-201', name: 'CLASSROOM 201', floorGroup: 'BLDA-F2', cap: 24, furn: 'โต๊ะหน้าขาว', mergeGroup: 'G200', type: 'room', hidden: false },
+      { id: 'BLDA-202', name: 'CLASSROOM 202', floorGroup: 'BLDA-F2', cap: 24, furn: 'โต๊ะหน้าขาว', mergeGroup: 'G200', type: 'room', hidden: false },
+      { id: 'BLDA-203', name: 'CLASSROOM 203', floorGroup: 'BLDA-F2', cap: 24, furn: 'โต๊ะหน้าขาว', mergeGroup: 'G200', type: 'room', hidden: false },
+      { id: 'BLDA-204', name: 'CLASSROOM 204', floorGroup: 'BLDA-F2', cap: 30, furn: 'เก้าอี้เลคเชอร์', type: 'room', hidden: false },
+      { id: 'BLDA-205', name: 'CLASSROOM 205', floorGroup: 'BLDA-F2', cap: 30, furn: 'เก้าอี้เลคเชอร์', type: 'room', hidden: false },
+      { id: 'BLDA-206', name: 'CLASSROOM 206', floorGroup: 'BLDA-F2', cap: 30, furn: 'เก้าอี้เลคเชอร์', type: 'room', hidden: false },
+      { id: 'BLDA-208', name: 'CLASSROOM 208', floorGroup: 'BLDA-F2', cap: 30, furn: 'เก้าอี้เลคเชอร์', type: 'room', hidden: false },
 
-    // ==========================================
-    // 🌐 2. MULTI-LANGUAGE DICTIONARY (TH/EN)
-    // ==========================================
-    const i18n = {
-      th: {
-        badgeText: "Thai AirAsia Academy",
-        headerTitle: "ลงทะเบียนรับรายละเอียดโปรแกรม",
-        headerSubtitle: "กรอกข้อมูลสั้น ๆ เพื่อดูรายละเอียดโปรแกรมเบื้องต้นของ Thai AirAsia Academy",
-        labelFullname: "ชื่อ - นามสกุล *",
-        phFullname: "สมชาย ใจดี",
-        labelEmail: "อีเมล (สำหรับรับรายละเอียดโปรแกรม) *",
-        phEmail: "example@gmail.com",
-        labelPhone: "เบอร์โทรศัพท์ *",
-        phPhone: "0812345678",
-        labelOrg: "สถาบัน / องค์กร *",
-        phOrg: "ระบุชื่อสถาบัน มหาวิทยาลัย หรือองค์กรของคุณ",
-        labelCourse: "สนใจโปรแกรมใดบ้าง? (เลือกได้มากกว่า 1 ข้อ) *",
-        optVisitTitle: "✈️ AirAsia Visit",
-        optVisitDesc: "ศึกษาดูงานด้านการบิน",
-        optBehindTitle: "⚙️ Behind the Sky",
-        optBehindDesc: "เปิดประสบการณ์เบื้องหลังการทำงานด้านการบิน",
-        optSafetyTitle: "🦺 Safety Evacuation",
-        optSafetyDesc: "เรียนรู้การอพยพฉุกเฉิน",
-        optSoftTitle: "💬 Soft Skills",
-        optSoftDesc: "พัฒนาทักษะการทำงาน",
-        optOverviewTitle: "📋 ขอรับภาพรวมโปรแกรมทั้งหมดก่อน",
-        optOtherTitle: "📝 อื่น ๆ โปรดระบุ",
-        phOtherDetail: "ระบุโปรแกรมหรือหัวข้อที่สนใจ...",
-        validationCheckbox: "กรุณาเลือกโปรแกรมที่สนใจอย่างน้อย 1 รายการ",
-        pdpaText: "ข้าพเจ้ายินยอมให้ Thai AirAsia Academy เก็บรวบรวมและใช้ข้อมูลติดต่อนี้ เพื่อส่งรายละเอียดโปรแกรมและติดต่อแจ้งข้อเสนอพิเศษตามนโยบายความเป็นส่วนตัว",
-        btnSubmit: "ลงทะเบียนและดูรายละเอียด",
-        btnSubmitting: "กำลังส่งข้อมูล...",
-        successTitle: "ขอบคุณสำหรับการลงทะเบียน",
-        successSubtitle: "กดปุ่มด้านล่างเพื่อเปิดดูรายละเอียดโปรแกรมของ Thai AirAsia Academy",
-        btnCanva: "📖 เปิดดูรายละเอียดโปรแกรม",
-        errSubmit: "เกิดข้อผิดพลาดในการส่งข้อมูล กรุณาลองใหม่อีกครั้ง"
-      },
-      en: {
-        badgeText: "Thai AirAsia Academy",
-        headerTitle: "Register for Program Details",
-        headerSubtitle: "Complete this quick form to explore the preliminary program details of Thai AirAsia Academy.",
-        labelFullname: "Full Name *",
-        phFullname: "John Doe",
-        labelEmail: "Email (For receiving program details) *",
-        phEmail: "example@gmail.com",
-        labelPhone: "Phone Number *",
-        phPhone: "0812345678",
-        labelOrg: "Institution / Organization *",
-        phOrg: "University, institute, or organization name",
-        labelCourse: "Which programs are you interested in? (Multiple select) *",
-        optVisitTitle: "✈️ AirAsia Visit",
-        optVisitDesc: "Aviation study tour and facility exploration",
-        optBehindTitle: "⚙️ Behind the Sky",
-        optBehindDesc: "Behind-the-scenes aviation operations experience",
-        optSafetyTitle: "🦺 Safety Evacuation",
-        optSafetyDesc: "Aviation emergency evacuation training",
-        optSoftTitle: "💬 Soft Skills",
-        optSoftDesc: "Professional workplace skills development",
-        optOverviewTitle: "📋 Request full program overview first",
-        optOtherTitle: "📝 Others (Please specify)",
-        phOtherDetail: "Specify your topic or program of interest...",
-        validationCheckbox: "Please select at least one program of interest",
-        pdpaText: "I agree to let Thai AirAsia Academy collect and use my contact information to provide program details and updates under the Privacy Policy.",
-        btnSubmit: "Register & View Details",
-        btnSubmitting: "Submitting...",
-        successTitle: "Thank You for Registering",
-        successSubtitle: "Tap the button below to view the program details from Thai AirAsia Academy.",
-        btnCanva: "📖 View Program Details",
-        errSubmit: "An error occurred while submitting. Please try again."
-      }
+      // ชั้น 3
+      { id: 'BLDA-AUD', name: 'AUDITORIUM', floorGroup: 'BLDA-F3', cap: 312, furn: 'เก้าอี้โรงหนัง', type: 'room', hidden: false },
+      { id: 'BLDA-FOYER', name: 'FOYER', floorGroup: 'BLDA-F3', cap: 80, furn: 'โถงอเนกประสงค์', type: 'room', hidden: false },
+      { id: 'BLDA-GROOM', name: 'GROOMING ROOM', floorGroup: 'BLDA-F3', cap: 24, furn: 'ห้องฝึก Grooming', type: 'room', hidden: false },
+      { id: 'BLDA-301', name: 'CLASSROOM 301', floorGroup: 'BLDA-F3', cap: 30, furn: 'โต๊ะหน้าขาว', type: 'room', hidden: false },
+      { id: 'BLDA-302', name: 'CLASSROOM 302', floorGroup: 'BLDA-F3', cap: 64, furn: 'เก้าอี้เลคเชอร์', type: 'room', hidden: false },
+      { id: 'BLDA-303', name: 'CLASSROOM 303', floorGroup: 'BLDA-F3', cap: 30, furn: 'โต๊ะหน้าขาว', type: 'room', hidden: false },
+      { id: 'BLDA-304', name: 'CLASSROOM 304*', floorGroup: 'BLDA-F3', cap: 32, furn: 'โต๊ะหน้าขาว', mergeGroup: 'G300', type: 'room', hidden: false },
+      { id: 'BLDA-305', name: 'CLASSROOM 305', floorGroup: 'BLDA-F3', cap: 32, furn: 'โต๊ะหน้าขาว', mergeGroup: 'G300', type: 'room', hidden: false },
+      { id: 'BLDA-COMP2', name: 'COMPUTER 02', floorGroup: 'BLDA-F3', cap: 30, furn: 'ห้องคอมพิวเตอร์', type: 'room', hidden: false },
+
+      // อาคาร บี
+      { id: 'BLDB-FIRE', name: 'FIRE & SMOKE TRAINER', floorGroup: 'BLDB', cap: 20, furn: 'N/A', type: 'lab', hidden: false },
+      { id: 'BLDB-A320-DOOR', name: 'A320 DOOR TRAINER', floorGroup: 'BLDB', cap: 20, furn: 'N/A', type: 'lab', hidden: false },
+      { id: 'BLDB-A330-DOOR', name: 'A330 DOOR TRAINER', floorGroup: 'BLDB', cap: 20, furn: 'N/A', type: 'lab', hidden: false },
+      { id: 'BLDB-SLIDE', name: 'A320/A330 SLIDE', floorGroup: 'BLDB', cap: 25, furn: 'N/A', type: 'lab', hidden: false },
+      { id: 'BLDB-CEET', name: 'A320/A330 CEET', floorGroup: 'BLDB', cap: 30, furn: 'N/A', type: 'lab', hidden: false },
+      { id: 'BLDB-A320RAFT', name: 'A320 RAFT', floorGroup: 'BLDB', cap: 20, furn: 'N/A', type: 'lab', hidden: false },
+      { id: 'BLDB-A330RAFT', name: 'A330 RAFT', floorGroup: 'BLDB', cap: 20, furn: 'N/A', type: 'lab', hidden: false },
+
+      // พื้นที่อื่นๆ
+      { id: 'BLDC-PLEARN', name: 'PLEARN SQUARE', floorGroup: 'BLDCDF', cap: 120, furn: 'ลานกว้าง', type: 'room', hidden: false },
+      { id: 'BLDC-A320RAFT-EXT', name: 'A320 RAFT', floorGroup: 'BLDCDF', cap: 20, furn: 'พื้นที่ฝึก', type: 'lab', hidden: false },
+      { id: 'BLDD-POOL', name: 'SWIMMING POOL', floorGroup: 'BLDCDF', cap: 40, furn: 'สระว่ายน้ำ', type: 'room', hidden: false },
+      { id: 'BLDF-CAFE', name: 'CAFETERIA', floorGroup: 'BLDCDF', cap: 150, furn: 'โรงอาหาร', type: 'room', hidden: false }
+    ];
+
+    const DEFAULT_COST_CENTERS = ['CC-AAA-OPS', 'CC-AAA-TRN', 'CC-AAA-FLT', 'CC-AAA-CAB', 'CC-AAA-ENG', 'CC-AAA-CORP'];
+
+    let MASTER_RESOURCES = DEFAULT_RESOURCES.map(r => ({ ...r }));
+    let costCenterOptions = [...DEFAULT_COST_CENTERS];
+
+    const GROUP_LABELS = {
+      'BLDA-F1': 'ชั้น 1',
+      'BLDA-F2': 'ชั้น 2',
+      'BLDA-F3': 'ชั้น 3',
+      'BLDB': 'อาคาร บี',
+      'BLDCDF': 'PLEARN SQUARE / A320 RAFT / SWIMMING POOL / CAFETERIA'
     };
 
-    let currentLang = 'th';
+    const TAG_COLORS = [
+      { key: 'red', label: 'แดง · ปกติ', hex: '#E11D2B' },
+      { key: 'green', label: 'เขียว · ลูกค้าภายนอก', hex: '#10b981' },
+      { key: 'blue', label: 'น้ำเงิน', hex: '#2563eb' },
+      { key: 'purple', label: 'ม่วง', hex: '#7c3aed' },
+      { key: 'orange', label: 'ส้ม', hex: '#f59e0b' },
+      { key: 'gray', label: 'เทา', hex: '#64748b' }
+    ];
 
-    function setLanguage(lang) {
-      currentLang = lang;
-      const t = i18n[lang];
+    const MASTER_EMAIL = 'thaiairasia.academy@gmail.com';
+    const ALLOWED_DOMAIN = '@airasia.com';
 
-      document.getElementById('badgeText').textContent = t.badgeText;
-      document.getElementById('headerTitle').textContent = t.headerTitle;
-      document.getElementById('headerSubtitle').textContent = t.headerSubtitle;
+    let currentUser = null;
+    let userRole = 'USER';
+    let activeTab = 'tab-timeline';
+    let currentGlobalDate = ''; 
+    
+    let adminRoles = [];
+    let bookings = [];
+    let notifications = [];
+    let allowAirasiaDomain = true;
+    let draggedBookingId = null;
 
-      document.getElementById('labelFullname').innerHTML = `${t.labelFullname}`;
-      document.getElementById('fullname').placeholder = t.phFullname;
+    const canApprove = () => userRole === 'SUPER_ADMIN' || userRole === 'ADMIN';
+    const canSeeInstructors = () => userRole === 'SUPER_ADMIN';
+    const canManageRooms = () => userRole === 'SUPER_ADMIN';
+    const isLabResource = r => r && (r.type === 'lab' || r.type === 'equip');
+    const getVisibleResources = () => MASTER_RESOURCES.filter(r => !r.hidden);
 
-      document.getElementById('labelEmail').innerHTML = `${t.labelEmail}`;
-      document.getElementById('email').placeholder = t.phEmail;
+    function renderCostCenterSelects() {
+      const opts = costCenterOptions.map(c => `<option value="${c}">${c}</option>`).join('');
+      const mSel = document.getElementById('modalCC');
+      const bSel = document.getElementById('bCC');
+      if (mSel) mSel.innerHTML = `<option value="-">-- เลือก Cost Center --</option>${opts}`;
+      if (bSel) bSel.innerHTML = `<option value="-">-- เลือก Cost Center --</option>${opts}`;
 
-      document.getElementById('labelPhone').innerHTML = `${t.labelPhone}`;
-      document.getElementById('phone').placeholder = t.phPhone;
-
-      document.getElementById('labelOrg').innerHTML = `${t.labelOrg}`;
-      document.getElementById('organization').placeholder = t.phOrg;
-
-      document.getElementById('labelCourse').innerHTML = `${t.labelCourse}`;
-
-      document.getElementById('optVisitTitle').textContent = t.optVisitTitle;
-      document.getElementById('optVisitDesc').textContent = t.optVisitDesc;
-      document.getElementById('optBehindTitle').textContent = t.optBehindTitle;
-      document.getElementById('optBehindDesc').textContent = t.optBehindDesc;
-      document.getElementById('optSafetyTitle').textContent = t.optSafetyTitle;
-      document.getElementById('optSafetyDesc').textContent = t.optSafetyDesc;
-      document.getElementById('optSoftTitle').textContent = t.optSoftTitle;
-      document.getElementById('optSoftDesc').textContent = t.optSoftDesc;
-      document.getElementById('optOverviewTitle').textContent = t.optOverviewTitle;
-      document.getElementById('optOtherTitle').textContent = t.optOtherTitle;
-      document.getElementById('otherCourse').placeholder = t.phOtherDetail;
-
-      document.getElementById('pdpaText').textContent = t.pdpaText;
-      document.getElementById('btnText').textContent = t.btnSubmit;
-
-      document.getElementById('successTitle').textContent = t.successTitle;
-      document.getElementById('successSubtitle').textContent = t.successSubtitle;
-      document.getElementById('btnCanvaText').textContent = t.btnCanva;
-
-      const btnTh = document.getElementById('btnTh');
-      const btnEn = document.getElementById('btnEn');
-      if (lang === 'th') {
-        btnTh.className = "px-2.5 py-1 text-xs font-semibold rounded-full transition-all duration-200 bg-[#E52B20] text-white shadow-sm";
-        btnEn.className = "px-2.5 py-1 text-xs font-semibold rounded-full transition-all duration-200 text-gray-600 hover:text-black";
-      } else {
-        btnEn.className = "px-2.5 py-1 text-xs font-semibold rounded-full transition-all duration-200 bg-[#E52B20] text-white shadow-sm";
-        btnTh.className = "px-2.5 py-1 text-xs font-semibold rounded-full transition-all duration-200 text-gray-600 hover:text-black";
+      const ccList = document.getElementById('costCenterList');
+      if (ccList) {
+        ccList.innerHTML = costCenterOptions.map(c => `
+          <span class="inline-flex items-center gap-1.5 bg-white border border-slate-200 px-2.5 py-1 rounded-full text-xs font-bold text-slate-700">
+            <span>${c}</span>
+            ${canManageRooms() ? `<button type="button" onclick="removeCostCenterOption('${c}')" class="text-rose-500 hover:text-rose-700">×</button>` : ''}
+          </span>
+        `).join('');
       }
     }
 
-    // ==========================================
-    // 🔀 3. INTERACTIVE CONTROLLER
-    // ==========================================
-    function toggleOtherInput(isChecked) {
-      const field = document.getElementById('otherCourseField');
-      const input = document.getElementById('otherCourse');
-      if (isChecked) {
-        field.classList.remove('hidden');
-        input.required = true;
-        input.focus();
-      } else {
-        field.classList.add('hidden');
-        input.required = false;
-        input.value = '';
+    function saveSessionSnapshot() {
+      try {
+        if (!currentUser) return;
+        sessionStorage.setItem('aaa_cache', JSON.stringify({
+          email: currentUser,
+          role: userRole,
+          tab: activeTab,
+          date: currentGlobalDate
+        }));
+      } catch (e) {}
+    }
+
+    function getTodayStr() { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().split('T')[0]; }
+    function timeToMins(t) { const [h,m] = t.split(':').map(Number); return h*60+(m||0); }
+    function isTimeOverlap(sA, eA, sB, eB) { return timeToMins(sA) < timeToMins(eB) && timeToMins(eA) > timeToMins(sB); }
+    
+    function syncDate(val) {
+      currentGlobalDate = val;
+      document.querySelectorAll('.sync-date').forEach(el => el.value = val);
+      saveSessionSnapshot();
+      refreshAllViews();
+    }
+
+    function checkConflict(date, sTime, eTime, resId, ignoreId = null) {
+      return bookings.find(b => 
+        b.id !== ignoreId && b.status !== 'REJECTED' && b.date === date && 
+        b.resourceId === resId && isTimeOverlap(sTime, eTime, b.startTime, b.endTime)
+      );
+    }
+
+    function rebuildRoomPickers() {
+      const rooms = getVisibleResources().filter(r => r.type === 'room');
+      const labs = getVisibleResources().filter(isLabResource);
+
+      const rDrop = document.getElementById('bRoomDrop');
+      if (rDrop) {
+        rDrop.innerHTML = rooms.map(r => `
+          <label class="flex items-center gap-2 p-1.5 hover:bg-slate-200 cursor-pointer rounded text-xs border-b border-slate-100">
+            <input type="checkbox" value="${r.id}" class="batch-room-cb rounded text-aaRed w-4 h-4" onchange="updateBatchLabels()">
+            <span class="font-bold">${r.name} <span class="text-slate-400 font-normal">(${r.cap} PAX)</span></span>
+          </label>
+        `).join('');
+      }
+
+      const eqDrop = document.getElementById('bEqDrop');
+      if (eqDrop) {
+        const ds = document.getElementById('bDStart')?.value || currentGlobalDate || getTodayStr();
+        const de = document.getElementById('bDEnd')?.value || ds;
+        const ts = document.getElementById('bTStart')?.value || '09:00';
+        const te = document.getElementById('bTEnd')?.value || '18:00';
+
+        eqDrop.innerHTML = labs.map(r => `
+          <div class="batch-eq-row flex flex-wrap items-center justify-between gap-2 p-2 bg-white rounded-lg border border-slate-200">
+            <label class="flex items-center gap-2 font-bold text-slate-800 cursor-pointer min-w-[195px]">
+              <input type="checkbox" value="${r.id}" class="batch-eq-cb rounded text-aaRed w-4 h-4" onchange="onBatchEqChange(this)">
+              <span>${r.name} <span class="text-slate-400 font-normal">(${r.cap})</span></span>
+            </label>
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span class="text-slate-400 font-semibold">วัน:</span>
+              <input type="date" class="beq-dstart border rounded px-1.5 py-1" value="${ds}" onchange="markEqTouched(this)">
+              <span>–</span>
+              <input type="date" class="beq-dend border rounded px-1.5 py-1" value="${de}" onchange="markEqTouched(this)">
+              <span class="text-slate-400 font-semibold ml-1">เวลา:</span>
+              <input type="time" class="beq-tstart border rounded px-1.5 py-1" value="${ts}" onchange="markEqTouched(this)">
+              <span>–</span>
+              <input type="time" class="beq-tend border rounded px-1.5 py-1" value="${te}" onchange="markEqTouched(this)">
+            </div>
+          </div>
+        `).join('');
+      }
+      updateBatchLabels();
+    }
+
+    function syncBatchEqDefaults() {
+      const ds = document.getElementById('bDStart')?.value || '';
+      const de = document.getElementById('bDEnd')?.value || '';
+      const ts = document.getElementById('bTStart')?.value || '09:00';
+      const te = document.getElementById('bTEnd')?.value || '18:00';
+      document.querySelectorAll('.batch-eq-row').forEach(row => {
+        const cb = row.querySelector('.batch-eq-cb');
+        if (!cb || cb.dataset.touched === '1') return;
+        const d1 = row.querySelector('.beq-dstart');
+        const d2 = row.querySelector('.beq-dend');
+        const t1 = row.querySelector('.beq-tstart');
+        const t2 = row.querySelector('.beq-tend');
+        if (d1 && ds) d1.value = ds;
+        if (d2 && de) d2.value = de;
+        if (t1 && ts) t1.value = ts;
+        if (t2 && te) t2.value = te;
+      });
+    }
+
+    function markEqTouched(el) {
+      const row = el.closest('.batch-eq-row');
+      const cb = row?.querySelector('.batch-eq-cb');
+      if (cb) {
+        cb.dataset.touched = '1';
+        cb.checked = true;
+        updateBatchLabels();
       }
     }
 
-    const form = document.getElementById('leadForm');
-    const submitBtn = document.getElementById('submitBtn');
-    const btnText = document.getElementById('btnText');
-    const btnSpinner = document.getElementById('btnSpinner');
-    const errorMessage = document.getElementById('errorMessage');
-    const checkboxValidationMsg = document.getElementById('checkboxValidationMsg');
+    function onBatchEqChange(cb) {
+      cb.dataset.touched = '1';
+      updateBatchLabels();
+    }
 
-    form.addEventListener('submit', function (e) {
+    window.addEventListener('DOMContentLoaded', () => {
+      let initDate = getTodayStr();
+      try {
+        const cached = JSON.parse(sessionStorage.getItem('aaa_cache') || 'null');
+        if (cached && cached.email) {
+          if (cached.date) initDate = cached.date;
+          if (cached.tab) activeTab = cached.tab;
+          window.__me = cached.email;
+          window.__reqRole = cached.role || 'USER';
+          currentUser = cached.email;
+          userRole = cached.role || 'USER';
+          document.getElementById('loginScreen').classList.add('hidden');
+          document.getElementById('mainHeader').classList.remove('hidden');
+          document.getElementById('mainContent').classList.remove('hidden');
+          document.getElementById('btn-tab-instructor').classList.toggle('hidden', !canSeeInstructors());
+          document.getElementById('btnAdmRooms')?.classList.toggle('hidden', !canManageRooms());
+          if (userRole === 'SUPER_ADMIN') {
+            document.getElementById('userRoleDisplay').innerHTML = `<span class="bg-white text-aaRed px-2 py-0.5 rounded font-bold mr-1">👑 Super Admin</span> ${cached.email}`;
+            document.getElementById('btn-tab-admin').classList.remove('hidden');
+          } else if (userRole === 'ADMIN') {
+            document.getElementById('userRoleDisplay').innerHTML = `<span class="bg-amber-400 text-slate-900 px-2 py-0.5 rounded font-bold mr-1">🛡️ Admin</span> ${cached.email}`;
+            document.getElementById('btn-tab-admin').classList.remove('hidden');
+          } else {
+            document.getElementById('userRoleDisplay').innerHTML = `<span class="bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-bold mr-1">👤 ผู้จองทั่วไป</span> ${cached.email}`;
+          }
+          switchTab(activeTab);
+        }
+      } catch (e) {}
+
+      syncDate(initDate);
+      renderCostCenterSelects();
+      rebuildRoomPickers();
+      if(window.lucide) lucide.createIcons();
+      document.addEventListener('click', (e) => {
+        if(!e.target.closest('.dropdown-container')) {
+          document.getElementById('bRoomDrop')?.classList.add('hidden');
+        }
+        if(!e.target.closest('#notifPanel') && !e.target.closest('[onclick="toggleNotifPanel()"]')) {
+          document.getElementById('notifPanel')?.classList.add('hidden');
+        }
+      });
+    });
+
+    function toggleModalEq() {
+      const isChecked = document.getElementById('modalUseEq').checked;
+      document.getElementById('modalEqList').classList.toggle('hidden', !isChecked);
+    }
+    function toggleBatchEq() {
+      const isChecked = document.getElementById('bUseEq').checked;
+      if (isChecked) rebuildRoomPickers();
+      document.getElementById('bEqContainer').classList.toggle('hidden', !isChecked);
+    }
+    function updateBatchLabels() {
+      const checkedR = document.querySelectorAll('.batch-room-cb:checked');
+      document.getElementById('bRoomLabel').textContent = checkedR.length > 0 ? `เลือกแล้ว ${checkedR.length} ห้อง` : 'คลิกเลือกห้อง...';
+      const checkedE = document.querySelectorAll('.batch-eq-cb:checked');
+      const lbl = document.getElementById('bEqLabel');
+      if (lbl) lbl.textContent = checkedE.length > 0 ? `เลือกแล้ว ${checkedE.length} รายการ` : 'ยังไม่เลือกรายการ';
+    }
+
+    function handleLogin(e) {
       e.preventDefault();
-      errorMessage.classList.add('hidden');
-      checkboxValidationMsg.classList.add('hidden');
+      const email = (window.__me || '').toLowerCase();
+      currentUser = email;
+      userRole = window.__reqRole || 'USER';
+      saveSessionSnapshot();
+      
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('mainHeader').classList.remove('hidden');
+      document.getElementById('mainContent').classList.remove('hidden');
 
-      const checkedBoxes = Array.from(document.querySelectorAll('input[name="programs"]:checked'));
-      if (checkedBoxes.length === 0) {
-        checkboxValidationMsg.textContent = i18n[currentLang].validationCheckbox;
-        checkboxValidationMsg.classList.remove('hidden');
-        document.getElementById('programsContainer').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.getElementById('btn-tab-instructor').classList.toggle('hidden', !canSeeInstructors());
+      document.getElementById('btnAdmRooms')?.classList.toggle('hidden', !canManageRooms());
+      
+      if(userRole === 'SUPER_ADMIN') {
+        document.getElementById('userRoleDisplay').innerHTML = `<span class="bg-white text-aaRed px-2 py-0.5 rounded font-bold mr-1">👑 Super Admin</span> ${email}`;
+        document.getElementById('btn-tab-admin').classList.remove('hidden');
+      } else if (userRole === 'ADMIN') {
+        document.getElementById('userRoleDisplay').innerHTML = `<span class="bg-amber-400 text-slate-900 px-2 py-0.5 rounded font-bold mr-1">🛡️ Admin</span> ${email}`;
+        document.getElementById('btn-tab-admin').classList.remove('hidden');
+      } else {
+        document.getElementById('userRoleDisplay').innerHTML = `<span class="bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-bold mr-1">👤 ผู้จองทั่วไป</span> ${email}`;
+      }
+      switchTab(activeTab || 'tab-timeline');
+    }
+
+    function renderDatabaseGrid() {
+      const q = document.getElementById('dbSearchFilter').value.toLowerCase();
+      const list = bookings.filter(b => b.courseTitle.toLowerCase().includes(q) || b.instructor.toLowerCase().includes(q) || b.id.toLowerCase().includes(q) || (MASTER_RESOURCES.find(r=>r.id===b.resourceId)?.name || '').toLowerCase().includes(q));
+      
+      document.getElementById('databaseGridBody').innerHTML = list.map(b => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-2 border-r font-mono text-slate-500">${b.id}</td>
+          <td class="p-1 border-r"><input type="date" value="${b.date}" onchange="updateDb('${b.id}','date',this.value)" class="border px-1 py-1 rounded w-full"/></td>
+          <td class="p-1 border-r"><div class="flex gap-1"><input type="time" value="${b.startTime}" onchange="updateDb('${b.id}','startTime',this.value)" class="border px-1 rounded w-20"/><input type="time" value="${b.endTime}" onchange="updateDb('${b.id}','endTime',this.value)" class="border px-1 rounded w-20"/></div></td>
+          <td class="p-1 border-r font-semibold text-slate-700">
+            <select onchange="updateDb('${b.id}','resourceId',this.value)" class="border px-1.5 py-1 rounded bg-white font-semibold text-slate-800 w-full">
+              ${MASTER_RESOURCES.map(r => `<option value="${r.id}" ${r.id === b.resourceId ? 'selected' : ''}>${r.name} (${r.cap})${r.hidden ? ' [ซ่อน]' : ''}</option>`).join('')}
+            </select>
+          </td>
+          <td class="p-1 border-r"><input type="text" value="${b.courseTitle}" onchange="updateDb('${b.id}','courseTitle',this.value)" class="border px-2 py-1 rounded w-full"/></td>
+          <td class="p-1 border-r"><input type="text" value="${b.instructor}" onchange="updateDb('${b.id}','instructor',this.value)" class="border px-2 py-1 rounded w-full"/></td>
+          <td class="p-1 border-r"><input type="text" value="${b.costCenter||''}" onchange="updateDb('${b.id}','costCenter',this.value)" class="border px-1 w-full"/></td>
+          <td class="p-1 border-r"><input type="text" value="${b.phone||''}" onchange="updateDb('${b.id}','phone',this.value)" class="border px-1 w-full"/></td>
+          <td class="p-1 border-r truncate max-w-[100px]" title="${b.note||''}"><input type="text" value="${b.note||''}" onchange="updateDb('${b.id}','note',this.value)" class="border px-1 w-full"/></td>
+          <td class="p-1 border-r font-bold ${b.status==='CONFIRMED'?'text-emerald-600':(b.status==='PENDING'?'text-amber-600':'text-red-600')}">
+            <select onchange="updateDb('${b.id}','status',this.value)" class="border rounded bg-transparent w-full" ${!canApprove()?'disabled':''}>
+              <option value="CONFIRMED" ${b.status==='CONFIRMED'?'selected':''}>CONFIRMED</option>
+              <option value="PENDING" ${b.status==='PENDING'?'selected':''}>PENDING</option>
+              <option value="REJECTED" ${b.status==='REJECTED'?'selected':''}>REJECTED</option>
+            </select>
+          </td>
+          <td class="p-1 text-center"><button onclick="deleteBook('${b.id}')" class="bg-red-100 hover:bg-red-200 text-red-700 px-3 py-1 rounded font-bold">ลบ</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function downloadTemplate() {
+      const header = 'Date,StartTime,EndTime,ResourceID,CourseTitle,Instructor,CostCenter,Phone,Email,Note\n';
+      const sample = '2026-01-15,09:00,18:00,BLDA-101,Sample Course,Dept / Kru Name,CC-AAA-TRN,0800000000,test@airasia.com,Need projector\n';
+      const a = document.createElement('a'); a.href = 'data:text/csv;charset=utf-8,\uFEFF' + encodeURI(header + sample);
+      a.download = `AAA_Booking_Template.csv`; a.click();
+    }
+
+    function closeBookingModal() { document.getElementById('bookingModal').classList.add('hidden'); document.getElementById('bookingModal').classList.remove('flex'); }
+  </script>
+
+  <!-- ============================================== -->
+  <!-- 6. FIREBASE AUTH + REALTIME FIRESTORE ENGINE   -->
+  <!-- ============================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, collection, getDocs, doc, getDoc, setDoc, updateDoc, deleteDoc, writeBatch, onSnapshot, arrayUnion
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // แทนที่ค่าเหล่านี้ด้วย firebaseConfig จาก Firebase Console ของคุณ
+    const firebaseConfig = {
+      apiKey: "AIzaSyD9HU4HTRYMz6w4b-y5Km3iVJ968w-53N0",
+      authDomain: "aaa-room-booking.firebaseapp.com",
+      projectId: "aaa-room-booking",
+      storageBucket: "aaa-room-booking.firebasestorage.app",
+      messagingSenderId: "566927545101",
+      appId: "1:566927545101:web:20a2e056beff59f8641644",
+      measurementId: "G-6XH8QYFYC2"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const googleProvider = new GoogleAuthProvider();
+
+    let unsubBookings = null;
+    let unsubUsers = null;
+    let unsubNotifs = null;
+    let unsubResources = null;
+
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const un = s => { const t = document.createElement('textarea'); t.innerHTML = s; return t.value; };
+    const err = e => Swal.fire('ไม่สำเร็จ', esc((e && e.message) || e).replace(/^Error: /, ''), 'error');
+    const roomName = id => MASTER_RESOURCES.find(r => r.id === id)?.name || id;
+    const grpOf = id => (bookings.find(x => x.id === id) || {}).groupId;
+
+    async function loadSystemConfigs() {
+      const [policySnap, ccSnap] = await Promise.all([
+        getDoc(doc(db, 'system_config', 'access_policy')),
+        getDoc(doc(db, 'system_config', 'cost_centers'))
+      ]);
+      const policyData = policySnap.exists() ? policySnap.data() : {};
+      allowAirasiaDomain = typeof policyData.allowAirasiaDomain === 'boolean' ? policyData.allowAirasiaDomain : true;
+      const cb = document.getElementById('allowAirasiaDomain');
+      if (cb) cb.checked = allowAirasiaDomain;
+
+      if (ccSnap.exists() && Array.isArray(ccSnap.data().items) && ccSnap.data().items.length) {
+        costCenterOptions = ccSnap.data().items.map(x => String(x).trim()).filter(Boolean);
+      } else {
+        costCenterOptions = [...DEFAULT_COST_CENTERS];
+      }
+      renderCostCenterSelects();
+    }
+
+    window.addCostCenterOption = async function() {
+      if (!canManageRooms()) return Swal.fire('ไม่มีสิทธิ์', 'เฉพาะ Super Admin เท่านั้น', 'warning');
+      const val = document.getElementById('newCcCode').value.trim();
+      if (!val) return Swal.fire('แจ้งเตือน', 'กรุณากรอก Cost Center', 'warning');
+      if (!costCenterOptions.includes(val)) {
+        const next = [...costCenterOptions, val];
+        await setDoc(doc(db, 'system_config', 'cost_centers'), { items: next }, { merge: true });
+        costCenterOptions = next;
+        renderCostCenterSelects();
+      }
+      document.getElementById('newCcCode').value = '';
+    };
+
+    window.removeCostCenterOption = async function(val) {
+      if (!canManageRooms()) return;
+      const next = costCenterOptions.filter(x => x !== val);
+      await setDoc(doc(db, 'system_config', 'cost_centers'), { items: next }, { merge: true });
+      costCenterOptions = next;
+      renderCostCenterSelects();
+    };
+
+    function mergeCustomResources(docsList) {
+      if (!docsList || !docsList.length) {
+        MASTER_RESOURCES = DEFAULT_RESOURCES.map((r, idx) => ({ ...r, sortOrder: idx }));
+        rebuildRoomPickers();
+        return;
+      }
+      const byId = new Map();
+      docsList.forEach(d => {
+        if (d.id) byId.set(d.id, { ...d });
+      });
+      const ordered = [...byId.values()].sort((a, b) => (Number(a.sortOrder) || 0) - (Number(b.sortOrder) || 0));
+      MASTER_RESOURCES = ordered.map((r, idx) => ({
+        id: r.id,
+        name: r.name || r.id,
+        floorGroup: r.floorGroup || 'BLDA-F1',
+        cap: Number(r.cap) || 20,
+        furn: r.furn || '-',
+        type: r.type || 'room',
+        mergeGroup: r.mergeGroup || '',
+        hidden: !!r.hidden,
+        sortOrder: idx
+      }));
+      rebuildRoomPickers();
+    }
+
+    async function seedDefaultResourcesIfEmpty() {
+      const snap = await getDocs(collection(db, 'resources'));
+      if (snap.empty) {
+        const batch = writeBatch(db);
+        DEFAULT_RESOURCES.forEach((r, idx) => {
+          batch.set(doc(db, 'resources', r.id), { ...r, sortOrder: idx });
+        });
+        await batch.commit();
+      }
+    }
+
+    window.renderRoomManager = function() {
+      renderCostCenterSelects();
+      const box = document.getElementById('roomManagerList');
+      if (!box) return;
+      if (!canManageRooms()) {
+        box.innerHTML = '<div class="text-xs text-slate-400 p-4 text-center">เฉพาะ Super Admin เท่านั้นที่จัดการห้องได้</div>';
         return;
       }
 
-      submitBtn.disabled = true;
-      btnText.textContent = i18n[currentLang].btnSubmitting;
-      btnSpinner.classList.remove('hidden');
+      box.innerHTML = MASTER_RESOURCES.map((r, idx) => `
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border ${r.hidden ? 'bg-slate-100 border-slate-300 opacity-75' : 'bg-white border-slate-200'} text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="font-mono text-slate-400 w-6">${idx + 1}.</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 font-bold text-slate-700">${GROUP_LABELS[r.floorGroup] || r.floorGroup}</span>
+            <span class="font-extrabold text-slate-800 truncate">${r.name}</span>
+            <span class="text-slate-400">(${r.cap} ที่นั่ง · ${r.type === 'lab' ? 'Lab/อุปกรณ์' : 'ห้อง'})</span>
+            ${r.hidden ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-[10px]">🙈 ซ่อนอยู่ (ไม่แสดงหน้าจอง/ตาราง)</span>' : '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[10px]">👁️ แสดงอยู่</span>'}
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="moveResourceOrder(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 disabled:opacity-30 font-bold">▲</button>
+            <button type="button" onclick="moveResourceOrder(${idx}, 1)" ${idx === MASTER_RESOURCES.length - 1 ? 'disabled' : ''} class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 disabled:opacity-30 font-bold">▼</button>
+            <button type="button" onclick="toggleResourceHidden('${r.id}')" class="px-2.5 py-1 rounded ${r.hidden ? 'bg-emerald-600 text-white' : 'bg-amber-100 text-amber-900'} font-bold">${r.hidden ? 'แสดงห้อง' : 'ซ่อนห้อง'}</button>
+          </div>
+        </div>
+      `).join('');
+    };
 
-      const selectedPrograms = checkedBoxes.map(cb => {
-        if (cb.value === 'Others') {
-          return `อื่นๆ: ${document.getElementById('otherCourse').value.trim()}`;
-        }
-        return cb.value;
-      }).join(', ');
+    window.addNewResourceItem = async function() {
+      if (!canManageRooms()) return Swal.fire('ไม่มีสิทธิ์', 'เฉพาะ Super Admin เท่านั้น', 'warning');
+      const name = document.getElementById('newResName').value.trim();
+      const floorGroup = document.getElementById('newResGroup').value;
+      const type = document.getElementById('newResType').value;
+      const cap = Number(document.getElementById('newResCap').value) || 20;
+      const furn = document.getElementById('newResFurn').value.trim() || '-';
+      if (!name) return Swal.fire('ข้อมูลไม่ครบ', 'กรุณากรอกชื่อห้อง/Lab/อุปกรณ์', 'warning');
 
-      const params = new URLSearchParams();
-      params.append('fullname', document.getElementById('fullname').value.trim());
-      params.append('email', document.getElementById('email').value.trim());
-      params.append('phone', document.getElementById('phone').value.trim());
-      params.append('organization', document.getElementById('organization').value.trim());
-      params.append('course', selectedPrograms);
-      params.append('otherCourse', document.getElementById('otherCourse').value.trim() || '-');
+      const id = 'RM-' + Date.now().toString(36).toUpperCase();
+      try {
+        await setDoc(doc(db, 'resources', id), {
+          id,
+          name,
+          floorGroup,
+          type,
+          cap,
+          furn,
+          hidden: false,
+          sortOrder: MASTER_RESOURCES.length
+        });
+        document.getElementById('newResName').value = '';
+        document.getElementById('newResFurn').value = '';
+        Swal.fire('เพิ่มสำเร็จ', `เพิ่ม "${name}" เรียบร้อยแล้ว`, 'success');
+      } catch (e) { err(e); }
+    };
 
-      fetch(GOOGLE_SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        body: params
-      })
-      .then(response => {
-        document.getElementById('formSection').classList.add('hidden');
-        document.getElementById('successSection').classList.remove('hidden');
-      })
-      .catch(error => {
-        console.error('Submission Error:', error);
-        errorMessage.textContent = i18n[currentLang].errSubmit;
-        errorMessage.classList.remove('hidden');
-        
-        submitBtn.disabled = false;
-        btnText.textContent = i18n[currentLang].btnSubmit;
-        btnSpinner.classList.add('hidden');
+    window.toggleResourceHidden = async function(id) {
+      if (!canManageRooms()) return;
+      const r = MASTER_RESOURCES.find(x => x.id === id);
+      if (!r) return;
+      try {
+        await updateDoc(doc(db, 'resources', id), { hidden: !r.hidden });
+      } catch (e) { err(e); }
+    };
+
+    window.moveResourceOrder = async function(idx, delta) {
+      if (!canManageRooms()) return;
+      const targetIdx = idx + delta;
+      if (targetIdx < 0 || targetIdx >= MASTER_RESOURCES.length) return;
+      const copy = MASTER_RESOURCES.map((x, i) => ({ ...x, sortOrder: i }));
+      const temp = copy[idx];
+      copy[idx] = copy[targetIdx];
+      copy[targetIdx] = temp;
+
+      try {
+        const batch = writeBatch(db);
+        copy.forEach((item, i) => {
+          batch.set(doc(db, 'resources', item.id), { ...item, sortOrder: i }, { merge: true });
+        });
+        await batch.commit();
+      } catch (e) { err(e); }
+    };
+
+    function normalizeBookings(docsList) {
+      return docsList.map(b => {
+        const o = {
+          id: b.id || b._docId,
+          _docId: b._docId,
+          groupId: b.groupId || '',
+          date: b.date || '',
+          startTime: b.startTime || '',
+          endTime: b.endTime || '',
+          resourceId: b.resourceId || '',
+          courseTitle: b.courseTitle || '',
+          instructor: b.instructor || '',
+          costCenter: b.costCenter || '-',
+          phone: b.phone || '-',
+          email: (b.email || '').toLowerCase(),
+          note: b.note || '',
+          pax: Number(b.pax) || 0,
+          status: b.status || 'PENDING',
+          setupOnly: !!b.setupOnly,
+          tagColor: b.tagColor || '#E11D2B',
+          movedBy: b.movedBy || '',
+          movedAt: b.movedAt || '',
+          moveHistory: Array.isArray(b.moveHistory) ? b.moveHistory : [],
+          rejectReason: b.rejectReason || ''
+        };
+        ['courseTitle', 'instructor', 'costCenter', 'phone', 'email', 'note', 'movedBy', 'movedAt', 'rejectReason'].forEach(k => o[k] = esc(o[k]));
+        return o;
       });
+    }
+
+    function buildAdminList(rawUsers) {
+      const list = rawUsers.map(u => ({
+        email: esc((u.email || '').toLowerCase()),
+        name: esc(u.name || ''),
+        role: u.role || 'USER',
+        access: (u.access || 'ALLOW').toUpperCase()
+      }));
+      if (!list.some(a => a.email === MASTER_EMAIL)) {
+        list.unshift({ email: MASTER_EMAIL, name: 'Master Admin', role: 'SUPER_ADMIN', access: 'ALLOW' });
+      }
+      return list;
+    }
+
+    function resolveUserAccess(email, rawUsers, domainAllowed) {
+      const cleanEmail = (email || '').trim().toLowerCase();
+      if (!cleanEmail) return { allowed: false, role: 'USER', reason: 'ไม่พบอีเมลผู้ใช้งาน' };
+
+      if (cleanEmail === MASTER_EMAIL) {
+        return { allowed: true, role: 'SUPER_ADMIN', reason: 'Master Account' };
+      }
+
+      const found = rawUsers.find(u => (u.email || '').trim().toLowerCase() === cleanEmail);
+      if (found) {
+        const access = (found.access || 'ALLOW').toUpperCase();
+        if (access === 'DENY') {
+          return { allowed: false, role: found.role || 'USER', reason: 'บัญชีนี้ถูกระงับสิทธิ์การเข้าใช้งานโดยผู้ดูแลระบบ' };
+        }
+        return { allowed: true, role: found.role || 'USER', reason: 'Account in System' };
+      }
+
+      if (domainAllowed && cleanEmail.endsWith(ALLOWED_DOMAIN)) {
+        return { allowed: true, role: 'USER', reason: 'AirAsia Domain' };
+      }
+
+      return {
+        allowed: false,
+        role: 'USER',
+        reason: `อนุญาตเฉพาะบัญชี ${MASTER_EMAIL}, อีเมล ${ALLOWED_DOMAIN} หรือบัญชีที่ได้รับอนุญาตในระบบ`
+      };
+    }
+
+    async function pushNotification(targetEmail, title, message, type = 'info', reason = '', meta = {}) {
+      const cleanEmail = (targetEmail || '').trim().toLowerCase();
+      if (!cleanEmail) return;
+      const id = 'NT-' + Date.now() + '-' + Math.random().toString(36).substring(2, 6).toUpperCase();
+      await setDoc(doc(db, 'notifications', id), {
+        id,
+        targetEmail: cleanEmail,
+        title,
+        message,
+        reason,
+        type,
+        bookingId: meta.bookingId || '',
+        roomName: meta.roomName || '',
+        date: meta.date || '',
+        timeRange: meta.timeRange || '',
+        actorEmail: meta.actorEmail || (currentUser || ''),
+        read: false,
+        createdAt: new Date().toISOString()
+      });
+    }
+
+    async function openEmailDraftPopup({ toEmail, defaultSubject, defaultBody, notifTitle, notifMessage, notifType, notifReason, meta }) {
+      const mk = (to, su, bo) => ({
+        mail: `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(su)}&body=${encodeURIComponent(bo)}`,
+        gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(su)}&body=${encodeURIComponent(bo)}`
+      });
+      const L0 = mk(toEmail || '', defaultSubject || '', defaultBody || '');
+      const res = await Swal.fire({
+        title: '✉️ ร่างข้อความแจ้งผู้จอง', width: 580, allowOutsideClick: false,
+        html: `
+          <div class="text-left text-xs space-y-2">
+            <div><label class="font-bold text-slate-700 block mb-1">ถึงผู้จอง</label><input id="draftTo" class="swal2-input !mt-0 !w-full !text-xs" value="${esc(toEmail || '')}"></div>
+            <div><label class="font-bold text-slate-700 block mb-1">หัวข้อ</label><input id="draftSubj" class="swal2-input !mt-0 !w-full !text-xs" value="${esc(defaultSubject || '')}"></div>
+            <div><label class="font-bold text-slate-700 block mb-1">ข้อความ (แก้ไขได้ก่อนส่ง)</label><textarea id="draftBody" rows="8" class="swal2-textarea !mt-0 !w-full !text-xs">${esc(defaultBody || '')}</textarea></div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <a id="draftGmailLink" href="${esc(L0.gmail)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold">📧 เปิดใน Gmail</a>
+              <a id="draftMailtoLink" href="${esc(L0.mail)}" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-bold">✉️ เปิดแอปอีเมล</a>
+              <button type="button" onclick="copyDraftBody()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">📋 คัดลอก</button>
+            </div>
+            <div class="text-[11px] text-slate-500">แก้ข้อความ → กด Gmail / แอปอีเมลเพื่อส่งเมล → แล้วกด “บันทึกแจ้งเตือนในระบบ” (ผู้จองจะเห็นข้อความเดียวกันที่ระฆัง)</div>
+          </div>`,
+        didOpen: () => {
+          const sync = () => {
+            const l = mk(document.getElementById('draftTo').value.trim(), document.getElementById('draftSubj').value, document.getElementById('draftBody').value);
+            document.getElementById('draftGmailLink').href = l.gmail; document.getElementById('draftMailtoLink').href = l.mail;
+          };
+          ['draftTo', 'draftSubj', 'draftBody'].forEach(id => document.getElementById(id)?.addEventListener('input', sync));
+        },
+        showCancelButton: true, confirmButtonText: '🔔 บันทึกแจ้งเตือนในระบบ', cancelButtonText: 'ข้าม (ไม่แจ้ง)', confirmButtonColor: '#E11D2B',
+        preConfirm: () => ({ to: document.getElementById('draftTo').value.trim() || toEmail, subj: document.getElementById('draftSubj').value, body: document.getElementById('draftBody').value })
+      });
+      if (!res.isConfirmed || !res.value) return;
+      try {
+        await pushNotification(res.value.to, notifTitle, res.value.body || notifMessage, notifType || 'info', notifReason || '', meta || {});
+        Swal.fire({ toast: true, position: 'top', icon: 'success', title: 'บันทึกแจ้งเตือนแล้ว', showConfirmButton: false, timer: 1800 });
+      } catch (e) { err(e); }
+    }
+
+    window.copyDraftBody = function() {
+      const txt = document.getElementById('draftBody')?.value || '';
+      if (navigator.clipboard && txt) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      }
+    };
+
+    window.inspectNotification = async function(docId) {
+      const n = notifications.find(x => (x._docId || x.id) === docId);
+      if (!n) return;
+      try {
+        await updateDoc(doc(db, 'notifications', n._docId || n.id), { read: true });
+      } catch (e) {}
+
+      const b = n.bookingId ? bookings.find(x => x.id === n.bookingId) : null;
+      await Swal.fire({
+        title: n.title || 'รายละเอียดการแจ้งเตือน',
+        html: `
+          <div class="text-left text-xs sm:text-sm space-y-2 text-slate-700">
+            <div class="bg-slate-50 p-3 rounded-xl space-y-1">
+              <div class="whitespace-pre-line"><b>รายการ:</b> ${n.message || '-'}</div>
+              ${n.roomName ? `<div>📍 <b>ห้องปัจจุบันที่อยู่:</b> <span class="font-extrabold text-aaRed">${n.roomName}</span></div>` : ''}
+              ${n.date || n.timeRange ? `<div>📅 <b>วัน/เวลา:</b> ${n.date || ''} ${n.timeRange || ''}</div>` : ''}
+              ${n.actorEmail ? `<div>👤 <b>ผู้ดำเนินการ:</b> ${n.actorEmail}</div>` : ''}
+              ${n.reason ? `<div class="text-rose-700 font-semibold">⛔ <b>เหตุผล:</b> ${n.reason}</div>` : ''}
+            </div>
+            <div class="text-[11px] text-slate-400">เวลาแจ้งเตือน: ${String(n.createdAt || '').replace('T', ' ').slice(0, 16)}</div>
+          </div>
+        `,
+        showCancelButton: !!b,
+        confirmButtonText: b ? 'ดูข้อมูลการจองเต็ม' : 'ปิด',
+        cancelButtonText: 'ปิด',
+        confirmButtonColor: '#E11D2B'
+      }).then(r => {
+        if (r.isConfirmed && b) window.openBookingDetail(b.id);
+      });
+    };
+
+    function renderNotifications() {
+      const me = (currentUser || '').toLowerCase();
+      const mine = notifications
+        .filter(n => n.targetEmail === me)
+        .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+      const unread = mine.filter(n => !n.read).length;
+
+      const badge = document.getElementById('notifBadge');
+      if (badge) {
+        badge.textContent = unread;
+        badge.classList.toggle('hidden', unread <= 0);
+      }
+
+      const listEl = document.getElementById('notifList');
+      if (!listEl) return;
+      if (!mine.length) {
+        listEl.innerHTML = '<div class="p-6 text-center text-slate-400">ยังไม่มีการแจ้งเตือน</div>';
+        return;
+      }
+
+      const tone = {
+        success: 'bg-emerald-50/70 border-l-4 border-l-emerald-500',
+        error: 'bg-rose-50/70 border-l-4 border-l-rose-500',
+        warning: 'bg-amber-50/70 border-l-4 border-l-amber-500',
+        info: 'bg-white border-l-4 border-l-sky-500'
+      };
+
+      listEl.innerHTML = mine.map(n => `
+        <div onclick="inspectNotification('${n._docId || n.id}')" class="p-3 cursor-pointer hover:bg-slate-50 ${tone[n.type] || tone.info} ${n.read ? 'opacity-65' : ''}">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-bold text-slate-800">${n.title}</div>
+            ${!n.read ? '<span class="w-2 h-2 rounded-full bg-aaRed shrink-0 mt-1"></span>' : ''}
+          </div>
+          <div class="text-slate-600 mt-0.5 whitespace-pre-line">${n.message}${n.roomName ? ` · <b>${n.roomName}</b>` : ''}</div>
+          ${n.reason ? `<div class="mt-1 text-[11px] font-semibold text-rose-700">เหตุผล: ${n.reason}</div>` : ''}
+          <div class="flex items-center justify-between text-[10px] text-slate-400 mt-1">
+            <span>${String(n.createdAt || '').replace('T', ' ').slice(0, 16)}</span>
+            <span class="text-aaRed font-bold">คลิกดูดีเทล →</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.toggleNotifPanel = function() {
+      const panel = document.getElementById('notifPanel');
+      if (!panel) return;
+      panel.classList.toggle('hidden');
+      renderNotifications();
+    };
+
+    window.markNotifRead = async function(docId) {
+      try {
+        await updateDoc(doc(db, 'notifications', docId), { read: true });
+      } catch (e) {}
+    };
+
+    window.markAllNotifsRead = async function() {
+      const me = (currentUser || '').toLowerCase();
+      const targets = notifications.filter(n => n.targetEmail === me && !n.read);
+      if (!targets.length) return;
+      try {
+        const batch = writeBatch(db);
+        targets.forEach(n => batch.update(doc(db, 'notifications', n._docId || n.id), { read: true }));
+        await batch.commit();
+      } catch (e) { err(e); }
+    };
+
+    function subscribeRealtime(cleanEmail) {
+      if (unsubBookings) unsubBookings();
+      if (unsubUsers) unsubUsers();
+      if (unsubNotifs) unsubNotifs();
+      if (unsubResources) unsubResources();
+
+      unsubResources = onSnapshot(collection(db, 'resources'), (snap) => {
+        if (!snap.empty) {
+          mergeCustomResources(snap.docs.map(d => ({ _docId: d.id, ...d.data() })));
+          refreshAllViews();
+        }
+      });
+
+      unsubBookings = onSnapshot(collection(db, 'bookings'), (snap) => {
+        if (document.activeElement?.closest('#tab-admin,#bookingModal')) return;
+        bookings = normalizeBookings(snap.docs.map(d => ({ _docId: d.id, ...d.data() })));
+        refreshAllViews();
+      });
+
+      unsubUsers = onSnapshot(collection(db, 'users'), async (snap) => {
+        await loadSystemConfigs();
+        const rawUsers = snap.docs.map(d => ({ _docId: d.id, ...d.data() }));
+        adminRoles = buildAdminList(rawUsers);
+        const decision = resolveUserAccess(cleanEmail, rawUsers, allowAirasiaDomain);
+        if (!decision.allowed) {
+          sessionStorage.removeItem('aaa_cache');
+          await signOut(auth);
+          Swal.fire('สิทธิ์ถูกระงับ', esc(decision.reason), 'warning').then(() => location.reload());
+          return;
+        }
+        window.__reqRole = decision.role;
+        userRole = decision.role;
+        saveSessionSnapshot();
+        document.getElementById('btn-tab-instructor').classList.toggle('hidden', !canSeeInstructors());
+        document.getElementById('btnAdmRooms')?.classList.toggle('hidden', !canManageRooms());
+        if (activeTab === 'tab-instructor' && !canSeeInstructors()) switchTab('tab-timeline');
+        if (activeTab === 'tab-admin') { window.renderAdminRoles(); window.renderRoomManager(); }
+      });
+
+      unsubNotifs = onSnapshot(collection(db, 'notifications'), (snap) => {
+        notifications = snap.docs.map(d => {
+          const item = { _docId: d.id, ...d.data() };
+          item.targetEmail = (item.targetEmail || '').toLowerCase();
+          item.title = esc(item.title || '');
+          item.message = esc(item.message || '');
+          item.reason = esc(item.reason || '');
+          item.roomName = esc(item.roomName || '');
+          item.date = esc(item.date || '');
+          item.timeRange = esc(item.timeRange || '');
+          item.actorEmail = esc(item.actorEmail || '');
+          return item;
+        });
+        renderNotifications();
+      });
+    }
+
+    async function reload() {
+      try {
+        const user = auth.currentUser;
+        if (!user || !user.email) return null;
+
+        await seedDefaultResourcesIfEmpty();
+        await loadSystemConfigs();
+
+        const cleanEmail = user.email.trim().toLowerCase();
+        const [uSnap, bSnap, nSnap, rSnap] = await Promise.all([
+          getDocs(collection(db, 'users')),
+          getDocs(collection(db, 'bookings')),
+          getDocs(collection(db, 'notifications')),
+          getDocs(collection(db, 'resources'))
+        ]);
+
+        const rawUsers = uSnap.docs.map(d => ({ _docId: d.id, ...d.data() }));
+        const decision = resolveUserAccess(cleanEmail, rawUsers, allowAirasiaDomain);
+        if (!decision.allowed) {
+          sessionStorage.removeItem('aaa_cache');
+          await signOut(auth);
+          window.__me = null;
+          document.getElementById('loginStatusText').innerHTML = `<span class="text-red-600 font-semibold">${esc(decision.reason)}</span>`;
+          Swal.fire('ไม่สามารถเข้าใช้งานได้', esc(decision.reason), 'error');
+          return null;
+        }
+
+        if (!rSnap.empty) {
+          mergeCustomResources(rSnap.docs.map(d => ({ _docId: d.id, ...d.data() })));
+        }
+
+        adminRoles = buildAdminList(rawUsers);
+        bookings = normalizeBookings(bSnap.docs.map(d => ({ _docId: d.id, ...d.data() })));
+        notifications = nSnap.docs.map(d => {
+          const item = { _docId: d.id, ...d.data() };
+          item.targetEmail = (item.targetEmail || '').toLowerCase();
+          item.title = esc(item.title || '');
+          item.message = esc(item.message || '');
+          item.reason = esc(item.reason || '');
+          item.roomName = esc(item.roomName || '');
+          item.date = esc(item.date || '');
+          item.timeRange = esc(item.timeRange || '');
+          item.actorEmail = esc(item.actorEmail || '');
+          return item;
+        });
+
+        window.__me = cleanEmail;
+        window.__reqRole = decision.role;
+        saveSessionSnapshot();
+        subscribeRealtime(cleanEmail);
+        renderNotifications();
+
+        return { email: cleanEmail, role: decision.role, bookings, admins: adminRoles };
+      } catch (e) {
+        err(e);
+        return null;
+      }
+    }
+
+    async function boot() {
+      const d = await reload();
+      if (!d) return;
+      handleLogin({ preventDefault() {} });
+    }
+
+    window.signInWithGoogle = async function() {
+      try {
+        document.getElementById('loginStatusText').textContent = 'กำลังเชื่อมต่อบัญชี Google...';
+        await signInWithPopup(auth, googleProvider);
+        await boot();
+      } catch (e) {
+        document.getElementById('loginStatusText').textContent = '';
+        if (e.code !== 'auth/popup-closed-by-user') err(e);
+      }
+    };
+
+    window.handleLogout = async function() {
+      try {
+        if (unsubBookings) unsubBookings();
+        if (unsubUsers) unsubUsers();
+        if (unsubNotifs) unsubNotifs();
+        if (unsubResources) unsubResources();
+        sessionStorage.removeItem('aaa_cache');
+        await signOut(auth);
+      } catch (e) {}
+      window.__me = null;
+      window.__reqRole = null;
+      location.reload();
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        await boot();
+      } else if (!sessionStorage.getItem('aaa_cache')) {
+        document.getElementById('loginScreen').classList.remove('hidden');
+        document.getElementById('mainHeader').classList.add('hidden');
+        document.getElementById('mainContent').classList.add('hidden');
+      }
     });
+
+    window.saveDb = function() { refreshAllViews(); };
+
+    window.showNote = function(id) {
+      const b = bookings.find(x => x.id === id);
+      if (!b) return;
+      Swal.fire({
+        title: '📝 Note / Requirement',
+        html: `<b>${b.courseTitle}</b><hr class="my-3"><div class="text-left text-sm">${b.note.replace(/\n/g, '<br>')}</div>`,
+        icon: 'info',
+        confirmButtonColor: '#E11D2B',
+        confirmButtonText: 'ปิด'
+      });
+    };
+
+    window.openBookingDetail = function(id) {
+      const b = bookings.find(x => x.id === id);
+      if (!b) return;
+      const related = bookings.filter(x =>
+        x.status !== 'REJECTED' &&
+        ((b.groupId && x.groupId === b.groupId && x.date === b.date) ||
+         (x.date === b.date && x.courseTitle === b.courseTitle && x.startTime === b.startTime && x.endTime === b.endTime))
+      );
+      const sharedRooms = [...new Set(related.map(x => `${roomName(x.resourceId)} (${x.startTime}–${x.endTime})`))];
+
+      Swal.fire({
+        title: `<span class="text-lg font-extrabold text-slate-800">${b.courseTitle}</span>`,
+        html: `
+          <div class="text-left text-xs sm:text-sm space-y-2 text-slate-700">
+            <div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-xl">
+              <span>สถานะการจอง</span>
+              <span class="font-extrabold inline-flex items-center gap-1.5" style="color:${b.tagColor || '#E11D2B'}"><i class="w-2.5 h-2.5 rounded-full inline-block" style="background:${b.tagColor || '#E11D2B'}"></i>${b.status}${b.setupOnly ? ' · เปิดเซตอัพอย่างเดียว' : ''}</span>
+            </div>
+            <div>📅 <b>วันที่:</b> ${b.date} &nbsp;|&nbsp; ⏰ <b>เวลา:</b> ${b.startTime}–${b.endTime}</div>
+            <div>📍 <b>ห้อง/Lab/อุปกรณ์ปัจจุบัน:</b> ${roomName(b.resourceId)}</div>
+            <div>🔗 <b>ห้อง/Lab/อุปกรณ์ที่ใช้ร่วมในวิชานี้:</b><br><span class="text-xs text-slate-600">${sharedRooms.length ? sharedRooms.join(' , ') : roomName(b.resourceId)}</span></div>
+            <div>👨‍🏫 <b>ครูผู้สอน / แผนก:</b> ${b.instructor || '-'}</div>
+            <div>👥 <b>จำนวนผู้เข้าอบรม (PAX):</b> ${b.pax || 0} คน</div>
+            <div>💼 <b>Cost Center:</b> ${b.costCenter || '-'}</div>
+            <div>📞 <b>เบอร์โทร:</b> ${b.phone || '-'}</div>
+            <div>✉️ <b>ผู้จอง:</b> ${b.email || '-'}</div>
+            ${b.movedBy ? `<div class="p-2 bg-violet-50 border border-violet-200 rounded-xl text-xs text-violet-800">🔄 <b>ย้ายห้องล่าสุดโดย:</b> ${b.movedBy} ${b.movedAt ? `(${b.movedAt})` : ''}</div>` : ''}
+            ${(b.moveHistory || []).length ? `<div class="p-2 bg-violet-50 border border-violet-200 rounded-xl text-xs text-violet-900"><b>🕘 ประวัติการย้ายห้อง</b>${b.moveHistory.slice().reverse().map(h => `<div class="mt-1">${esc(String(h.at || '').replace('T', ' ').slice(0, 16))} · ${esc(h.from)} → <b>${esc(h.to)}</b> · โดย <b>${esc(h.by)}</b></div>`).join('')}</div>` : ''}
+            ${canApprove() && b.status !== 'REJECTED' ? `<div class="flex flex-wrap items-center gap-1.5 text-xs"><b>🎨 สี:</b>${TAG_COLORS.map(t => `<button type="button" title="${t.label}" onclick="setTagColor('${b.id}','${t.hex}')" style="background:${t.hex}" class="w-6 h-6 rounded-full ${(b.tagColor || '#E11D2B') === t.hex ? 'ring-2 ring-offset-1 ring-slate-800' : ''}"></button>`).join('')}</div>` : ''}
+            ${b.note ? `<div class="mt-2 p-2.5 bg-amber-50 border border-amber-200 rounded-xl text-xs"><b>📝 Note:</b><br>${b.note.replace(/\n/g, '<br>')}</div>` : ''}
+            ${b.rejectReason ? `<div class="mt-2 p-2.5 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-700"><b>⛔ เหตุผลที่ถูกยกเลิก/ปฏิเสธ:</b><br>${b.rejectReason}</div>` : ''}
+          </div>
+        `,
+        confirmButtonText: 'ปิด',
+        confirmButtonColor: '#E11D2B'
+      });
+    };
+
+    window.send = async function(list, date, isModal) {
+      try {
+        const user = auth.currentUser;
+        if (!user || !user.email) return Swal.fire('แจ้งเตือน', 'กรุณาเข้าสู่ระบบก่อน', 'info');
+
+        const snap = await getDocs(collection(db, 'bookings'));
+        const existing = snap.docs.map(d => d.data()).filter(b => b.status !== 'REJECTED');
+
+        const groupId = String(Date.now());
+        const status = canApprove() ? 'CONFIRMED' : 'PENDING';
+        const batch = writeBatch(db);
+        let added = 0;
+        const skipped = [];
+
+        (list || []).forEach(item => {
+          const conflict = existing.find(b =>
+            b.date === item.date &&
+            b.resourceId === item.resourceId &&
+            isTimeOverlap(item.startTime, item.endTime, b.startTime, b.endTime)
+          );
+          if (conflict) {
+            skipped.push(`${item.date} ${item.startTime}-${item.endTime} (${item.resourceId}) ชนกับ ${conflict.courseTitle}`);
+            return;
+          }
+          const id = 'BK-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+          const docData = {
+            id,
+            groupId,
+            date: item.date,
+            startTime: item.startTime,
+            endTime: item.endTime,
+            resourceId: item.resourceId,
+            courseTitle: item.courseTitle,
+            instructor: item.instructor || '-',
+            costCenter: item.costCenter || '-',
+            phone: item.phone || '-',
+            email: (item.email || user.email).toLowerCase(),
+            note: item.note || '',
+            pax: Number(item.pax) || 0,
+            setupOnly: !!item.setupOnly,
+            tagColor: '#E11D2B',
+            movedBy: '',
+            movedAt: '',
+            status,
+            rejectReason: ''
+          };
+          batch.set(doc(db, 'bookings', id), docData);
+          existing.push(docData);
+          added++;
+        });
+
+        if (added > 0) await batch.commit();
+        if (added > 0) {
+          const first = list[0];
+          await pushNotification(
+            user.email.toLowerCase(),
+            status === 'CONFIRMED' ? '✅ การจองได้รับการยืนยันแล้ว' : '⏳ ส่งคำขอจองห้องเรียบร้อย',
+            `${first.courseTitle} (${added} รายการ)`,
+            status === 'CONFIRMED' ? 'success' : 'info',
+            '',
+            { roomName: roomName(first.resourceId), date: first.date, timeRange: `${first.startTime}–${first.endTime}` }
+          );
+        }
+
+        const localDocs = (await getDocs(collection(db, 'bookings'))).docs.map(d => ({ _docId: d.id, ...d.data() }));
+        bookings = normalizeBookings(localDocs);
+        refreshAllViews();
+
+        if (isModal && added > 0) {
+          closeBookingModal();
+          document.getElementById('singleBookingForm').reset();
+        }
+        const sk = skipped.length ? `<br><small class="text-left block mt-2">ข้าม ${skipped.length} รายการ:<br>${skipped.slice(0, 6).map(esc).join('<br>')}${skipped.length > 6 ? '<br>...' : ''}</small>` : '';
+        Swal.fire(
+          added ? (status === 'CONFIRMED' ? 'จองสำเร็จ!' : 'ส่งคำขอแล้ว!') : 'ไม่สามารถจองได้',
+          `สร้างสำเร็จ ${added} รายการ${sk}`,
+          added ? 'success' : 'error'
+        );
+        if (added) {
+          syncDate(date);
+          switchTab('tab-timeline');
+        }
+      } catch (e) {
+        err(e);
+      }
+    };
+
+    window.approveBook = async function(id) {
+      if (!canApprove()) return Swal.fire('ไม่มีสิทธิ์', 'เฉพาะ Admin และ Super Admin เท่านั้นที่อนุมัติได้', 'warning');
+      const gid = grpOf(id);
+      const targets = bookings.filter(b => b.groupId === gid);
+      const sample = targets[0];
+      if (!sample) return;
+
+      const pick = await Swal.fire({
+        title: 'เลือก Tag สี & อนุมัติการจอง',
+        html: `
+          <div class="text-left text-xs space-y-2">
+            <div>วิชา: <b>${sample.courseTitle}</b> (${sample.date} ${sample.startTime}–${sample.endTime})</div>
+            <div>ห้อง: <b>${[...new Set(targets.map(x => roomName(x.resourceId)))].join(', ')}</b></div>
+            <div class="pt-1">
+              <label class="font-bold text-slate-700 block mb-1">เลือก Tag สี (Default เป็นสีแดง)</label>
+              <div class="flex flex-wrap gap-2">${TAG_COLORS.map((t, i) => `<label class="tagchip" style="--c:${t.hex}"><input type="radio" name="approveTag" value="${t.hex}" ${i === 0 ? 'checked' : ''}><span><i style="background:${t.hex}"></i>${t.label}</span></label>`).join('')}</div>
+            </div>
+          </div>
+        `,
+        showCancelButton: true,
+        confirmButtonText: 'อนุมัติ & ร่างเมลแจ้งผู้จอง',
+        cancelButtonText: 'ยกเลิก',
+        confirmButtonColor: '#10b981',
+        preConfirm: () => document.querySelector('input[name=approveTag]:checked')?.value || '#E11D2B'
+      });
+      if (!pick.isConfirmed) return;
+
+      const chosenColor = pick.value || '#E11D2B';
+      try {
+        const batch = writeBatch(db);
+        targets.forEach(b => batch.update(doc(db, 'bookings', b._docId || b.id), { status: 'CONFIRMED', tagColor: chosenColor, rejectReason: '' }));
+        await batch.commit();
+
+        const roomsText = [...new Set(targets.map(x => roomName(x.resourceId)))].join(', ');
+        await openEmailDraftPopup({
+          toEmail: un(sample.email),
+          defaultSubject: `[AAA Booking] แจ้งอนุมัติการจอง: ${un(sample.courseTitle)}`,
+          defaultBody: `สวัสดีครับ/ค่ะ\n\nรายการจองของคุณได้รับการอนุมัติแล้ว\n• วิชา/กิจกรรม: ${un(sample.courseTitle)}\n• วันที่: ${sample.date}\n• เวลา: ${sample.startTime}–${sample.endTime}\n• ห้องที่ได้รับการยืนยัน: ${roomsText}`,
+          notifTitle: '✅ การจองได้รับการอนุมัติแล้ว',
+          notifMessage: `${un(sample.courseTitle)} (${targets.length} รายการ)`,
+          notifType: 'success',
+          meta: { bookingId: sample.id, roomName: roomsText, date: sample.date, timeRange: `${sample.startTime}–${sample.endTime}` }
+        });
+      } catch (e) { err(e); }
+    };
+
+    window.rejectBook = async function(id) {
+      if (!canApprove()) return Swal.fire('ไม่มีสิทธิ์', 'เฉพาะ Admin และ Super Admin เท่านั้นที่ปฏิเสธได้', 'warning');
+      const r = await Swal.fire({
+        title: 'เหตุผลที่ปฏิเสธ / ยกเลิก',
+        input: 'text',
+        inputPlaceholder: 'ระบุเหตุผลเพื่อแจ้งเตือนผู้จอง...',
+        showCancelButton: true,
+        confirmButtonText: 'ถัดไป: ร่างเมลแจ้งผู้จอง',
+        confirmButtonColor: '#E11D2B'
+      });
+      if (!r.isConfirmed) return;
+      try {
+        const gid = grpOf(id);
+        const targets = bookings.filter(b => b.groupId === gid);
+        const sample = targets[0];
+        const reasonText = (r.value || 'ไม่ระบุเหตุผล').trim();
+        const batch = writeBatch(db);
+        targets.forEach(b => batch.update(doc(db, 'bookings', b._docId || b.id), { status: 'REJECTED', rejectReason: reasonText }));
+        await batch.commit();
+
+        if (sample && sample.email) {
+          const roomsText = [...new Set(targets.map(x => roomName(x.resourceId)))].join(', ');
+          await openEmailDraftPopup({
+            toEmail: un(sample.email),
+            defaultSubject: `[AAA Booking] แจ้งยกเลิก/ปฏิเสธการจอง: ${un(sample.courseTitle)}`,
+            defaultBody: `สวัสดีครับ/ค่ะ\n\nขออภัย รายการจองต่อไปนี้ถูกปฏิเสธ/ยกเลิก\n• วิชา/กิจกรรม: ${un(sample.courseTitle)}\n• วันที่: ${sample.date}\n• เวลา: ${sample.startTime}–${sample.endTime}\n• ห้อง: ${roomsText}\n• เหตุผล: ${reasonText}`,
+            notifTitle: '⛔ การจองถูกปฏิเสธ / ยกเลิก',
+            notifMessage: `${un(sample.courseTitle)}`,
+            notifType: 'error',
+            notifReason: reasonText,
+            meta: { bookingId: sample.id, roomName: roomsText, date: sample.date, timeRange: `${sample.startTime}–${sample.endTime}` }
+          });
+        }
+      } catch (e) { err(e); }
+    };
+
+    window.deleteBook = async function(id) {
+      const target = bookings.find(x => x.id === id);
+      if (!target) return;
+      const r = await Swal.fire({
+        title: 'ยืนยันการลบรายการจอง?',
+        html: `<div class="text-xs text-slate-600"><b>${target.courseTitle}</b> (${target.date} ${target.startTime}–${target.endTime})</div><input id="delReason" class="swal2-input" placeholder="เหตุผลการลบ/ยกเลิก (ถ้ามี)">`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'ลบ',
+        confirmButtonColor: '#E11D2B',
+        preConfirm: () => document.getElementById('delReason')?.value || ''
+      });
+      if (!r.isConfirmed) return;
+      try {
+        await deleteDoc(doc(db, 'bookings', target._docId || target.id));
+        if (target.email && un(target.email) !== currentUser) {
+          await openEmailDraftPopup({
+            toEmail: un(target.email),
+            defaultSubject: `[AAA Booking] แจ้งลบรายการจอง: ${un(target.courseTitle)}`,
+            defaultBody: `สวัสดีครับ/ค่ะ\n\nรายการจองของคุณถูกลบออกจากระบบโดย ${currentUser}\n• วิชา/กิจกรรม: ${un(target.courseTitle)}\n• วันที่: ${target.date} เวลา ${target.startTime}–${target.endTime}\n• ห้อง: ${roomName(target.resourceId)}\n• เหตุผล: ${r.value || 'ลบโดยผู้ดูแลระบบ'}`,
+            notifTitle: '🗑️ รายการจองถูกลบออกจากระบบ',
+            notifMessage: `${un(target.courseTitle)}`,
+            notifType: 'warning',
+            notifReason: r.value || 'ลบโดยผู้ดูแลระบบ',
+            meta: { roomName: roomName(target.resourceId), date: target.date, timeRange: `${target.startTime}–${target.endTime}` }
+          });
+        }
+      } catch (e) { err(e); }
+    };
+
+    async function commitMove(b, toId) {
+      const actor = currentUser || 'system', at = new Date().toISOString();
+      const entry = { at, by: actor, fromId: b.resourceId, toId, from: roomName(b.resourceId), to: roomName(toId) };
+      await updateDoc(doc(db, 'bookings', b._docId || b.id), { resourceId: toId, movedBy: actor, movedAt: at.replace('T', ' ').slice(0, 16), moveHistory: arrayUnion(entry) });
+      return entry;
+    }
+    async function offerMoveMail(b, entry) {
+      if (!b.email) return;
+      await openEmailDraftPopup({
+        toEmail: un(b.email),
+        defaultSubject: `[AAA Booking] แจ้งย้ายห้องเรียน: ${un(b.courseTitle)}`,
+        defaultBody: `สวัสดีครับ/ค่ะ\n\nมีการย้ายห้องสำหรับรายการจองต่อไปนี้\n• วิชา/กิจกรรม: ${un(b.courseTitle)}\n• วันที่: ${b.date} เวลา ${b.startTime}–${b.endTime}\n• ย้ายจาก: ${entry.from}\n• ไปยัง: ${entry.to}\n• ผู้ดำเนินการ: ${entry.by}\n\nขออภัยในความไม่สะดวก`,
+        notifTitle: '🔄 มีการย้ายห้อง',
+        notifMessage: `${un(b.courseTitle)} (${entry.from} → ${entry.to})`,
+        notifType: 'info',
+        meta: { bookingId: b.id, roomName: entry.to, date: b.date, timeRange: `${b.startTime}–${b.endTime}`, actorEmail: entry.by }
+      });
+    }
+
+    window.updateDb = async function(id, f, v) {
+      try {
+        const target = bookings.find(x => x.id === id);
+        if (!target) return;
+        const nextDate = f === 'date' ? v : target.date, nextStart = f === 'startTime' ? v : target.startTime, nextEnd = f === 'endTime' ? v : target.endTime, nextRoom = f === 'resourceId' ? v : target.resourceId;
+        if (['date', 'startTime', 'endTime', 'resourceId'].includes(f)) {
+          if (timeToMins(nextStart) >= timeToMins(nextEnd)) { renderDatabaseGrid(); return Swal.fire('ข้อผิดพลาด', 'เวลาเริ่มต้องน้อยกว่าเวลาสิ้นสุด', 'error'); }
+          const c = checkConflict(nextDate, nextStart, nextEnd, nextRoom, id);
+          if (c) { renderDatabaseGrid(); return Swal.fire('เวลาไม่ว่าง / ชนกัน', `ชนกับคลาส ${c.courseTitle} (${c.startTime}–${c.endTime})`, 'error'); }
+        }
+        if (f === 'resourceId' && v !== target.resourceId) {
+          const entry = await commitMove(target, v);
+          await offerMoveMail(target, entry);
+        } else {
+          await updateDoc(doc(db, 'bookings', target._docId || target.id), { [f]: v });
+        }
+      } catch (e) { err(e); }
+    };
+
+    window.confirmMoveRoom = async function(bookingId, targetRoomId) {
+      const b = bookings.find(x => x.id === bookingId);
+      if (!b || b.resourceId === targetRoomId) return;
+      const conflict = checkConflict(b.date, b.startTime, b.endTime, targetRoomId, b.id);
+      if (conflict) return Swal.fire('ไม่สามารถย้ายห้องได้', `ห้อง ${roomName(targetRoomId)} มีคลาส "${conflict.courseTitle}" (${conflict.startTime}–${conflict.endTime}) ในเวลานี้แล้ว`, 'error');
+      const res = await Swal.fire({
+        title: 'ยืนยันการย้ายห้อง?', icon: 'question', showCancelButton: true, confirmButtonText: 'ยืนยัน & ร่างข้อความแจ้งผู้จอง', cancelButtonText: 'ยกเลิก', confirmButtonColor: '#E11D2B',
+        html: `<div class="text-sm text-left space-y-1"><div>วิชา: <b>${b.courseTitle}</b></div><div>วันที่/เวลา: <b>${b.date} (${b.startTime}–${b.endTime})</b></div><div>จากห้อง: <b>${roomName(b.resourceId)}</b></div><div>ไปยังห้อง: <b class="text-aaRed">${roomName(targetRoomId)}</b></div><div class="text-xs text-slate-500">ผู้ดำเนินการ: ${esc(currentUser)}</div></div>`
+      });
+      if (!res.isConfirmed) return;
+      try {
+        const entry = await commitMove(b, targetRoomId);
+        await offerMoveMail(b, entry);
+      } catch (e) { err(e); }
+    };
+
+    window.setTagColor = async function(id, hex) {
+      if (!canApprove()) return;
+      try {
+        const gid = grpOf(id), batch = writeBatch(db);
+        bookings.filter(b => b.groupId === gid).forEach(b => batch.update(doc(db, 'bookings', b._docId || b.id), { tagColor: hex }));
+        await batch.commit();
+        Swal.fire({ toast: true, position: 'top', icon: 'success', title: 'เปลี่ยนสีแล้ว', showConfirmButton: false, timer: 1200 });
+      } catch (e) { err(e); }
+    };
+
+    window.renderMoveHistory = function() {
+      const box = document.getElementById('moveHistoryBody'); if (!box) return;
+      const rows = [];
+      bookings.forEach(b => (b.moveHistory || []).forEach(h => rows.push({ b, h })));
+      rows.sort((x, y) => String(y.h.at).localeCompare(String(x.h.at)));
+      box.innerHTML = rows.slice(0, 300).map(({ b, h }) => `<tr class="border-b border-slate-100"><td class="p-2 whitespace-nowrap">${esc(String(h.at || '').replace('T', ' ').slice(0, 16))}</td><td class="p-2 font-bold text-aaRed">${esc(h.by)}</td><td class="p-2">${b.courseTitle}<div class="text-[10px] text-slate-400">${b.date} ${b.startTime}–${b.endTime}</div></td><td class="p-2">${esc(h.from)} → <b>${esc(h.to)}</b></td></tr>`).join('') || '<tr><td colspan="4" class="p-6 text-center text-slate-400">ยังไม่มีประวัติการย้ายห้อง</td></tr>';
+    };
+
+    window.cancelMine = async function(id, g) {
+      const ids = g
+        ? bookings.filter(b => b.groupId === id && b.email === esc(currentUser)).map(b => b._docId || b.id)
+        : [((bookings.find(b => b.id === id) || {})._docId) || id];
+      const r = await Swal.fire({ title: `ยกเลิก ${ids.length} รายการ?`, icon: 'warning', showCancelButton: true, confirmButtonText: 'ยกเลิกการจอง', confirmButtonColor: '#E11D2B' });
+      if (!r.isConfirmed) return;
+      try {
+        const batch = writeBatch(db);
+        ids.forEach(docId => batch.delete(doc(db, 'bookings', docId)));
+        await batch.commit();
+        await pushNotification(
+          currentUser,
+          'ยกเลิกรายการจองแล้ว',
+          `คุณได้ยกเลิกรายการจองจำนวน ${ids.length} รายการ`,
+          'warning'
+        );
+      } catch (e) { err(e); }
+    };
+
+    window.toggleAirasiaDomain = async function(checked) {
+      if (userRole !== 'SUPER_ADMIN') {
+        document.getElementById('allowAirasiaDomain').checked = allowAirasiaDomain;
+        return Swal.fire('ไม่มีสิทธิ์', 'เฉพาะ Super Admin เท่านั้นที่เปลี่ยนนโยบายโดเมนได้', 'warning');
+      }
+      try {
+        await setDoc(doc(db, 'system_config', 'access_policy'), { allowAirasiaDomain: !!checked }, { merge: true });
+        allowAirasiaDomain = !!checked;
+        Swal.fire('บันทึกแล้ว', checked ? 'อนุญาตให้เมล @airasia.com เข้าใช้งานได้' : 'ปิดการเข้าถึงอัตโนมัติของ @airasia.com แล้ว', 'success');
+      } catch (e) {
+        document.getElementById('allowAirasiaDomain').checked = allowAirasiaDomain;
+        err(e);
+      }
+    };
+
+    window.renderAdminRoles = function() {
+      const canManage = userRole === 'SUPER_ADMIN';
+      const card = document.getElementById('accountAdminCard');
+      if (card) card.classList.toggle('opacity-80', !canManage);
+
+      const lb = { SUPER_ADMIN: 'text-aaRed', ADMIN: 'text-amber-600', USER: 'text-slate-600' };
+      document.getElementById('adminEmailList').innerHTML = adminRoles.map(a => {
+        const isMaster = a.email === MASTER_EMAIL;
+        const isDenied = a.access === 'DENY';
+        return `
+          <div class="bg-slate-50 border ${isDenied ? 'border-red-200 bg-red-50/40' : 'border-slate-200'} px-3 py-2 rounded-lg text-xs flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-bold ${lb[a.role] || ''}">${a.role}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${isDenied ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700'}">${isDenied ? '⛔ DENY' : '✅ ALLOW'}</span>
+                <span class="text-slate-800 font-semibold">${a.name || ''}</span>
+              </div>
+              <div class="text-slate-500 truncate mt-0.5">${a.email}</div>
+            </div>
+            ${canManage && !isMaster ? `
+              <div class="flex gap-1.5 shrink-0">
+                <button type="button" onclick="quickToggleAccess('${a.email}')" class="px-2 py-1 rounded ${isDenied ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'} font-bold">${isDenied ? 'อนุญาต' : 'ระงับ'}</button>
+                <button type="button" onclick="editUser('${a.email}')" class="text-blue-600 font-bold px-1">แก้ไข</button>
+                <button type="button" onclick="removeUser('${a.email}')" class="text-red-500 font-bold px-1">ลบ</button>
+              </div>
+            ` : (isMaster ? '<span class="text-[10px] font-bold text-aaRed shrink-0">Master</span>' : '')}
+          </div>
+        `;
+      }).join('');
+    };
+
+    window.quickToggleAccess = async function(em) {
+      if (userRole !== 'SUPER_ADMIN') return Swal.fire('ไม่มีสิทธิ์', 'เฉพาะ Super Admin เท่านั้น', 'warning');
+      const cleanEmail = un(em).toLowerCase();
+      if (cleanEmail === MASTER_EMAIL) return;
+      const a = adminRoles.find(x => x.email === em);
+      const nextAccess = a && a.access === 'DENY' ? 'ALLOW' : 'DENY';
+      try {
+        await setDoc(doc(db, 'users', encodeURIComponent(cleanEmail)), {
+          email: cleanEmail,
+          name: un(a?.name || ''),
+          role: a?.role || 'USER',
+          access: nextAccess
+        }, { merge: true });
+      } catch (e) { err(e); }
+    };
+
+    window.addUser = async function() {
+      if (userRole !== 'SUPER_ADMIN') return Swal.fire('ไม่มีสิทธิ์', 'เฉพาะ Super Admin เท่านั้นที่จัดการ Account ได้', 'warning');
+      const email = document.getElementById('uEmail').value.trim().toLowerCase();
+      const name = document.getElementById('uName').value.trim();
+      const role = email === MASTER_EMAIL ? 'SUPER_ADMIN' : document.getElementById('uRole').value;
+      const access = email === MASTER_EMAIL ? 'ALLOW' : document.getElementById('uAccess').value;
+      if (!email) return Swal.fire('แจ้งเตือน', 'กรุณาระบุอีเมล', 'warning');
+      try {
+        await setDoc(doc(db, 'users', encodeURIComponent(email)), { email, name, role, access }, { merge: true });
+        ['uEmail', 'uName'].forEach(i => document.getElementById(i).value = '');
+        Swal.fire('สำเร็จ', `อัปเดตสิทธิ์ของ ${email} เป็น ${role} (${access}) แล้ว`, 'success');
+      } catch (e) { err(e); }
+    };
+
+    window.editUser = async function(em) {
+      if (userRole !== 'SUPER_ADMIN') return Swal.fire('ไม่มีสิทธิ์', 'เฉพาะ Super Admin เท่านั้น', 'warning');
+      const a = adminRoles.find(x => x.email === em);
+      if (!a) return;
+      const cleanEmail = un(em).toLowerCase();
+      if (cleanEmail === MASTER_EMAIL) return Swal.fire('แจ้งเตือน', 'ไม่สามารถแก้ไขบัญชี Master ได้', 'info');
+
+      const r = await Swal.fire({
+        title: 'แก้ไข Account & สิทธิ์',
+        html: `
+          <div class="text-xs mb-2 font-semibold">${a.email}</div>
+          <input id="eN" class="swal2-input" placeholder="ชื่อผู้ใช้" value="${un(a.name || '')}">
+          <div class="text-xs font-bold mt-2 mb-1">สิทธิ์การใช้งาน (Role)</div>
+          <select id="eR" class="swal2-select">${['USER', 'ADMIN', 'SUPER_ADMIN'].map(x => `<option value="${x}" ${x === a.role ? 'selected' : ''}>${x}</option>`).join('')}</select>
+          <div class="text-xs font-bold mt-2 mb-1">สถานะการเข้าถึง (Access)</div>
+          <select id="eA" class="swal2-select">${['ALLOW', 'DENY'].map(x => `<option value="${x}" ${x === a.access ? 'selected' : ''}>${x === 'ALLOW' ? 'ALLOW (เข้าได้)' : 'DENY (ปฏิเสธการเข้า)'}</option>`).join('')}</select>
+        `,
+        showCancelButton: true,
+        confirmButtonText: 'บันทึก',
+        preConfirm: () => ['eN', 'eR', 'eA'].map(i => document.getElementById(i).value)
+      });
+      if (!r.isConfirmed) return;
+      try {
+        const [name, role, access] = r.value;
+        await setDoc(doc(db, 'users', encodeURIComponent(cleanEmail)), { email: cleanEmail, name, role, access }, { merge: true });
+      } catch (e) { err(e); }
+    };
+
+    window.removeUser = async function(em) {
+      if (userRole !== 'SUPER_ADMIN') return Swal.fire('ไม่มีสิทธิ์', 'เฉพาะ Super Admin เท่านั้น', 'warning');
+      const cleanEmail = un(em).toLowerCase();
+      if (cleanEmail === MASTER_EMAIL) return Swal.fire('แจ้งเตือน', 'ไม่สามารถลบบัญชี Master ได้', 'info');
+      const r = await Swal.fire({ title: 'ลบ Account นี้?', text: cleanEmail, icon: 'warning', showCancelButton: true, confirmButtonText: 'ลบ', confirmButtonColor: '#E11D2B' });
+      if (!r.isConfirmed) return;
+      try {
+        await deleteDoc(doc(db, 'users', encodeURIComponent(cleanEmail)));
+      } catch (e) { err(e); }
+    };
+
+    window.toggleQueueDetail = function(idx) {
+      const box = document.getElementById('qDetail-' + idx);
+      if (box) box.classList.toggle('hidden');
+    };
+
+    window.renderApprovalQueue = function() {
+      const pend = bookings.filter(b => b.status === 'PENDING'), seen = {}, p = pend.filter(b => !seen[b.groupId] && (seen[b.groupId] = 1));
+      document.getElementById('approvalQueueList').innerHTML = p.length ? p.map((b, idx) => {
+        const n = pend.filter(x => x.groupId === b.groupId), rooms = [...new Set(n.map(x => roomName(x.resourceId)))], days = [...new Set(n.map(x => x.date))];
+        const assignSelect = n.map(item => `
+          <div class="flex items-center justify-between gap-2 bg-white px-2.5 py-1.5 rounded-lg border border-amber-200 text-[11px]">
+            <span class="truncate">${item.date} (${item.startTime}–${item.endTime})</span>
+            <select onchange="updateDb('${item.id}','resourceId',this.value)" class="border rounded px-1.5 py-0.5 font-semibold text-slate-800 bg-slate-50">
+              ${MASTER_RESOURCES.map(r => `<option value="${r.id}" ${r.id === item.resourceId ? 'selected' : ''}>${r.name}${r.hidden ? ' [ซ่อน]' : ''}</option>`).join('')}
+            </select>
+          </div>
+        `).join('');
+
+        return `
+          <div class="p-3 border border-amber-200 rounded-xl bg-amber-50/80 space-y-2 text-xs">
+            <div class="flex justify-between items-start gap-2 flex-wrap">
+              <div class="min-w-0">
+                <div class="font-bold text-amber-900">${b.date} | ${b.startTime}-${b.endTime}${days.length > 1 ? ` (${days.length} วัน)` : ''}</div>
+                <div class="font-bold text-sm text-slate-800">${b.courseTitle}${b.setupOnly ? ' <span class="text-xs text-slate-500">(เปิดเซตอัพอย่างเดียว)</span>' : ''}</div>
+                <div class="text-slate-600">📍 ${rooms.length > 2 ? rooms.length + ' รายการ' : rooms.join(' + ')} • 👨‍🏫 ${b.instructor} • ✉️ ${b.email}</div>
+              </div>
+              <div class="flex flex-col gap-1 shrink-0 items-end">
+                ${canApprove() ? `
+                  <div class="flex gap-1">
+                    <button onclick="approveBook('${b.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1 rounded font-bold">Approve</button>
+                    <button onclick="rejectBook('${b.id}')" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded font-bold">Reject</button>
+                  </div>
+                ` : '<span class="text-amber-700 font-bold">รอผู้อนุมัติ</span>'}
+                <button type="button" onclick="toggleQueueDetail(${idx})" class="text-[11px] font-bold text-slate-700 hover:text-aaRed underline">▼ ดูดีเทล / แก้ห้อง</button>
+              </div>
+            </div>
+            <div id="qDetail-${idx}" class="hidden pt-2 border-t border-amber-200/80 space-y-2 text-slate-700">
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 bg-white/80 p-2 rounded-lg text-[11px]">
+                <div><b>PAX:</b> ${b.pax || 0} คน</div>
+                <div><b>CCTR:</b> ${b.costCenter || '-'}</div>
+                <div><b>เบอร์โทร:</b> ${b.phone || '-'}</div>
+                <div class="col-span-2 sm:col-span-3"><b>ห้อง/Lab/อุปกรณ์ที่ขอ:</b> ${rooms.join(', ')}</div>
+                ${b.note ? `<div class="col-span-2 sm:col-span-3"><b>Note:</b> ${b.note}</div>` : ''}
+              </div>
+              <div class="space-y-1 max-h-36 overflow-y-auto custom-scrollbar">
+                <div class="text-[11px] font-bold text-slate-600">ปรับ Assign ห้องก่อนอนุมัติ:</div>
+                ${assignSelect}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('') : '<div class="text-center text-xs text-slate-400 p-4">✅ เคลียร์ทุกคิวเรียบร้อย</div>';
+    };
+
+    function parseCSV(t) {
+      const rows = []; let r = [], c = '', q = false;
+      for (let i = 0; i < t.length; i++) {
+        const ch = t[i];
+        if (q) { if (ch === '"') { if (t[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; }
+        else if (ch === '"') q = true;
+        else if (ch === ',') { r.push(c); c = ''; }
+        else if (ch === '\n' || ch === '\r') { if (ch === '\r' && t[i + 1] === '\n') i++; r.push(c); c = ''; if (r.some(x => x.trim())) rows.push(r); r = []; }
+        else c += ch;
+      }
+      r.push(c); if (r.some(x => x.trim())) rows.push(r); return rows;
+    }
+
+    window.importDatabaseCSV = function(ev) {
+      const f = ev.target.files[0]; if (!f) return;
+      const rd = new FileReader();
+      rd.onload = async () => {
+        document.getElementById('csvImportInput').value = '';
+        const rows = parseCSV(String(rd.result).replace(/^\uFEFF/, '')).slice(1).filter(c => c.length >= 10);
+        if (!rows.length) return Swal.fire('Error', 'ไฟล์ CSV ไม่ถูกต้อง', 'error');
+        const list = rows.map(c => ({ date: c[0].trim(), startTime: c[1].trim(), endTime: c[2].trim(), resourceId: c[3].trim(), courseTitle: c[4], instructor: c[5], costCenter: c[6], phone: c[7], email: c[8].trim(), note: c[9], pax: Number(c[10]) || 0 }));
+        await window.send(list, list[0].date, false);
+      };
+      rd.readAsText(f);
+    };
+
+    window.exportDatabaseCSV = function() {
+      const q = s => { s = un(String(s ?? '')); if (/^[=+\-@]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
+      const rows = bookings.map(b => [b.date, b.startTime, b.endTime, b.resourceId, b.courseTitle, b.instructor, b.costCenter, b.phone, b.email, b.note, b.pax, b.status].map(q).join(','));
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['\uFEFF' + ['Date,StartTime,EndTime,ResourceID,CourseTitle,Instructor,CostCenter,Phone,Email,Note,Pax,Status', ...rows].join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+      a.download = `AAA_DB_${getTodayStr()}.csv`; a.click();
+    };
+
+    window.refreshAllViews = function() {
+      if (activeTab === 'tab-timeline') renderTimeline();
+      if (activeTab === 'tab-floor') renderFloorMap();
+      if (activeTab === 'tab-instructor') {
+        if (!canSeeInstructors()) switchTab('tab-timeline');
+        else renderInstructors();
+      }
+      if (activeTab === 'tab-mine') renderMine();
+      updBadge();
+      renderNotifications();
+      if (activeTab === 'tab-admin') {
+        window.renderAdminRoles();
+        window.renderApprovalQueue();
+        renderDatabaseGrid();
+        window.renderMoveHistory?.();
+        if (canManageRooms()) window.renderRoomManager();
+      }
+    };
+  </script>
+
+  <script>
+    // ===== UI v2 & v3 + Detail Modals + Drag & Drop + Batch Lab/Eq Schedule + Room Manager =====
+    function switchTab(id) {
+      if (id === 'tab-instructor' && !canSeeInstructors()) {
+        id = 'tab-timeline';
+      }
+      activeTab = id;
+      saveSessionSnapshot();
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('on', b.id === 'btn-' + id));
+      refreshAllViews(); if (window.lucide) lucide.createIcons();
+    }
+    function updBadge() {
+      const n = new Set(bookings.filter(b => b.status === 'PENDING').map(b => b.groupId)).size;
+      const q = document.getElementById('qCnt'); if (q) q.textContent = n;
+      const p = document.getElementById('pendBadge'); if (p) { p.textContent = n; p.classList.toggle('hidden', !n || !canApprove()); }
+    }
+    function admTab(k) {
+      if (k === 'r' && !canManageRooms()) k = 'q';
+      ['q', 'b', 'd', 'r', 'h'].forEach(x => document.getElementById('adm-' + x)?.classList.toggle('hidden', x !== k));
+      document.querySelectorAll('#admTabs .seg').forEach(b => {
+        const fn = b.getAttribute('onclick') || '';
+        b.classList.toggle('on', fn.includes(`'${k}'`));
+      });
+      if (k === 'h') window.renderMoveHistory?.();
+      if (k === 'r' && typeof window.renderRoomManager === 'function') window.renderRoomManager();
+    }
+    const hhmm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+
+    function handleBarDragStart(ev, bookingId) {
+      draggedBookingId = bookingId;
+      ev.stopPropagation();
+      if (ev.dataTransfer) {
+        ev.dataTransfer.effectAllowed = 'move';
+        ev.dataTransfer.setData('text/plain', bookingId);
+      }
+    }
+
+    function handleRowDragOver(ev) {
+      ev.preventDefault();
+      if (ev.dataTransfer) ev.dataTransfer.dropEffect = 'move';
+      ev.currentTarget.classList.add('drop-over');
+    }
+
+    function handleRowDragLeave(ev) {
+      ev.currentTarget.classList.remove('drop-over');
+    }
+
+    function handleRowDrop(ev, targetRoomId) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      ev.currentTarget.classList.remove('drop-over');
+      const id = draggedBookingId || (ev.dataTransfer && ev.dataTransfer.getData('text/plain'));
+      draggedBookingId = null;
+      if (id && typeof window.confirmMoveRoom === 'function') {
+        window.confirmMoveRoom(id, targetRoomId);
+      }
+    }
+
+    function barStyleAttr(b, mg) {
+      if (b.status === 'PENDING') return { cls: 'bar-pend', style: '' };
+      if (mg) return { cls: 'bar-merge', style: '' };
+      if (b.setupOnly) return { cls: 'bar-setup', style: '' };
+      const c = b.tagColor || '#E11D2B';
+      return { cls: 'bar-ok', style: `background:linear-gradient(135deg,${c},${c});color:#fff;` };
+    }
+
+    function renderTimeline() {
+      const vm = document.getElementById('timelineViewMode').value;
+      if (vm === 'WEEKLY') return renderWeek(); if (vm === 'MONTHLY') return renderMonth(); if (vm === 'YEARLY') return renderYear();
+      document.getElementById('timelineContainer').onscroll = null;
+      const date = currentGlobalDate, flt = document.getElementById('timelineFilter').value, RH = 60, LW = 210;
+      const live = bookings.filter(b => b.date === date && b.status !== 'REJECTED'), nm = r => r.name.replace('CLASSROOM ', '');
+      const visibleRes = getVisibleResources();
+
+      let minHr = 9, maxHr = 18;
+      live.forEach(b => {
+        const sHr = Math.floor(timeToMins(b.startTime) / 60);
+        const eHr = Math.ceil(timeToMins(b.endTime) / 60);
+        if (sHr < minHr) minHr = Math.max(0, sHr);
+        if (eHr > maxHr) maxHr = Math.min(24, eHr);
+      });
+      const hrCount = Math.max(1, maxHr - minHr);
+      const S = minHr * 60, T = hrCount * 60;
+      const gridStyle = `background-image:linear-gradient(to right,#e2e8f0 1px,transparent 1px);background-size:${100 / hrCount}% 100%;`;
+
+      const nw = new Date(), np = date === getTodayStr() ? ((nw.getHours() * 60 + nw.getMinutes()) - S) / T * 100 : -1;
+      let h = `<div class="min-w-[820px]"><div class="sticky top-0 z-30 flex bg-white/95 backdrop-blur border-b border-slate-100 text-slate-500 text-xs font-bold"><div style="width:${LW}px" class="shrink-0 p-3 sticky left-0 bg-white z-40">ห้อง / Lab / อุปกรณ์</div><div class="flex-1 flex">${[...Array(hrCount)].map((_, i) => `<div class="flex-1 py-3 text-center border-l border-slate-100">${String(minHr + i).padStart(2, '0')}:00</div>`).join('')}</div></div>`;
+      Object.keys(GROUP_LABELS).forEach(g => {
+        if (flt !== 'ALL' && flt !== g) return;
+        const rs = visibleRes.filter(r => r.floorGroup === g); if (!rs.length) return;
+        const used = new Set(), bars = [];
+        rs.forEach((r, i) => live.filter(b => b.resourceId === r.id && !used.has(b.id)).forEach(b => {
+          used.add(b.id); const mem = [r];
+          if (r.mergeGroup) for (let k = i + 1; k < rs.length && rs[k].mergeGroup === r.mergeGroup; k++) {
+            const m = live.find(x => x.resourceId === rs[k].id && !used.has(x.id) && x.startTime === b.startTime && x.endTime === b.endTime && (x.groupId === b.groupId || x.courseTitle === b.courseTitle));
+            if (!m) break; used.add(m.id); mem.push(rs[k]);
+          }
+          const s = Math.max(timeToMins(b.startTime), S), e = Math.min(timeToMins(b.endTime), S + T); if (e <= s) return;
+          const mg = mem.length > 1;
+          const bs = barStyleAttr(b, mg);
+          bars.push(`<div draggable="true" ondragstart="handleBarDragStart(event,'${b.id}')" onclick="event.stopPropagation();openBookingDetail('${b.id}')" class="bar ${bs.cls}" style="left:${(s - S) / T * 100}%;width:${(e - s) / T * 100}%;top:${i * RH + 4}px;height:${mem.length * RH - 8}px;${bs.style}">${b.note ? `<div class="note-flag" onclick="event.stopPropagation();showNote('${b.id}')"></div>` : ''}<div class="font-bold truncate pr-3">${b.courseTitle}</div><div class="truncate opacity-90">${b.startTime}–${b.endTime} · ${b.instructor}${b.pax ? ` · ${b.pax}คน` : ''}</div>${mg ? `<div class="chip-merge">🔗 รวมห้อง ${mem.map(nm).join(' + ')}</div>` : ''}${b.setupOnly && !mg && b.status !== 'PENDING' ? '<div class="text-[10px] font-bold opacity-95">🛠️ เปิดเซตอัพอย่างเดียว</div>' : ''}${b.status === 'PENDING' ? '<div class="font-bold">⏳ รออนุมัติ</div>' : ''}</div>`);
+        }));
+        h += `<div class="px-4 py-2 text-xs font-bold text-slate-500 bg-slate-50 border-y border-slate-100 sticky left-0">${GROUP_LABELS[g]}</div><div class="relative">`;
+        rs.forEach(r => h += `<div class="flex border-b border-slate-100" style="height:${RH}px"><div style="width:${LW}px" class="shrink-0 px-3 flex flex-col justify-center sticky left-0 z-10 bg-white ${r.mergeGroup ? 'lbl-link' : ''}"><div class="font-bold text-xs sm:text-sm truncate">${r.name}${r.mergeGroup ? ' <span title="ห้องเชื่อมต่อได้" class="text-violet-500">🔗</span>' : ''}</div><div class="text-[10px] sm:text-[11px] text-slate-400 truncate">${r.cap} ที่นั่ง · ${r.furn}</div></div><div class="flex-1 cursor-cell hover:bg-rose-50/50" style="${gridStyle}" title="คลิกเพื่อจอง หรือลากแถบมาวางเพื่อย้ายห้อง" ondragover="handleRowDragOver(event)" ondragleave="handleRowDragLeave(event)" ondrop="handleRowDrop(event,'${r.id}')" onclick="cellClick(event,'${r.id}',${minHr},${hrCount})"></div></div>`);
+        h += `<div class="absolute top-0 bottom-0" style="left:${LW}px;right:0;pointer-events:none">${bars.join('')}${np >= 0 && np <= 100 ? `<div class="now-line" style="left:${np}%"></div>` : ''}</div></div>`;
+      });
+      document.getElementById('timelineContainer').innerHTML = h + '</div>';
+    }
+    function cellClick(ev, id, minHr = 8, hrCount = 10) {
+      const r = ev.currentTarget.getBoundingClientRect(), hr = minHr + Math.min(hrCount - 1, Math.floor((ev.clientX - r.left) / r.width * hrCount));
+      openBookingModal(id); setModalTime(hhmm(hr * 60), hhmm(Math.min(hr + 1, minHr + hrCount) * 60));
+    }
+
+    let _setModalTime = function(s, e) {
+      document.getElementById('modalStart').value = s; document.getElementById('modalEnd').value = e;
+      document.querySelectorAll('.tchip').forEach(b => b.classList.toggle('on', b.dataset.s === s && b.dataset.e === e));
+    };
+    function setModalTime(s, e) {
+      _setModalTime(s, e);
+      document.querySelectorAll('.eqrow[data-auto="1"]').forEach(r => { if (r.querySelector('.modal-eq-cb').checked) { r.querySelector('.eq-s').value = s; r.querySelector('.eq-e').value = e; } });
+    }
+    function openBookingModal(resId = null, date = null) {
+      renderCostCenterSelects();
+      const m = document.getElementById('bookingModal'); m.classList.remove('hidden'); m.classList.add('flex');
+      document.getElementById('modalDate').value = date || currentGlobalDate; document.getElementById('modalEmail').value = currentUser || '';
+      document.getElementById('modalSetupOnly').checked = false;
+      renderRoomPicker(resId); renderEqPicker(); document.getElementById('modalUseEq').checked = false; document.getElementById('modalEqList').classList.add('hidden');
+      const r = MASTER_RESOURCES.find(x => x.id === resId);
+      document.getElementById('modalSub').textContent = r ? 'รายการที่เลือก: ' + r.name : 'เลือกห้อง วัน และเวลา';
+      setModalTime('09:00', '18:00'); updPicked();
+      if (isLabResource(r)) { document.getElementById('modalUseEq').checked = true; document.getElementById('modalEqList').classList.remove('hidden'); const cb = [...document.querySelectorAll('.modal-eq-cb')].find(c => c.value === resId); if (cb) { cb.checked = true; eqToggle(cb); } }
+    }
+    function renderRoomPicker(sel) {
+      const rooms = getVisibleResources().filter(r => r.type === 'room'), sh = r => r.name.replace('CLASSROOM ', '');
+      document.getElementById('modalRoomList').innerHTML = Object.keys(GROUP_LABELS).map(g => { const rs = rooms.filter(r => r.floorGroup === g);
+        return rs.length ? `<div class="mb-2"><div class="text-[11px] font-bold text-slate-400 mb-1">${GROUP_LABELS[g]}</div><div class="flex flex-wrap gap-1.5">${rs.map(r => `<label class="rchip"><input type="checkbox" class="modal-room-cb" value="${r.id}" ${r.id === sel ? 'checked' : ''} onchange="updPicked()"><span>${r.mergeGroup ? '🔗' : ''}${sh(r)}<small>${r.cap}</small></span></label>`).join('')}</div></div>` : ''; }).join('')
+        + `<div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-200"><span class="text-[11px] font-bold text-violet-600 self-center">🔗 ห้องเชื่อมต่อ:</span>${[...new Set(rooms.filter(r => r.mergeGroup).map(r => r.mergeGroup))].map(g => `<button type="button" onclick="pickMerge('${g}')" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-violet-100 text-violet-700 hover:bg-violet-200">รวม ${rooms.filter(r => r.mergeGroup === g).map(sh).join('+')}</button>`).join('')}</div><div id="pickSum" class="text-xs font-bold text-slate-500 pt-2"></div>`;
+    }
+    function pickMerge(g) {
+      const cbs = [...document.querySelectorAll('.modal-room-cb')].filter(c => MASTER_RESOURCES.find(r => r.id === c.value)?.mergeGroup === g), all = cbs.every(c => c.checked);
+      cbs.forEach(c => c.checked = !all); updPicked();
+    }
+    function updPicked() {
+      const ids = [...document.querySelectorAll('.modal-room-cb:checked')].map(c => c.value), e = document.getElementById('pickSum');
+      if (e) e.textContent = ids.length ? `เลือกแล้ว ${ids.length} ห้อง · ความจุรวม ${ids.reduce((s, i) => s + (MASTER_RESOURCES.find(r => r.id === i)?.cap || 0), 0)} ที่นั่ง` : 'ยังไม่ได้เลือกห้อง';
+    }
+
+    function bookRoom(id) {
+      const s = document.getElementById('mapStartTime')?.value || '09:00';
+      const e = document.getElementById('mapEndTime')?.value || '18:00';
+      openBookingModal(id);
+      setModalTime(s, e);
+    }
+    function roomInfo(id) { openBookingDetail(id); }
+    function renderFloorMap() {
+      const date = currentGlobalDate;
+      const sInput = document.getElementById('mapStartTime');
+      const eInput = document.getElementById('mapEndTime');
+      let sTime = sInput?.value || '09:00';
+      let eTime = eInput?.value || '18:00';
+      if (timeToMins(sTime) >= timeToMins(eTime)) {
+        eTime = hhmm(Math.min(timeToMins(sTime) + 60, 18 * 60));
+        if (eInput) eInput.value = eTime;
+      }
+
+      const visibleRes = getVisibleResources();
+      const live = bookings.filter(b => b.date === date && b.status !== 'REJECTED');
+      const at = id => live.find(x => x.resourceId === id && isTimeOverlap(sTime, eTime, x.startTime, x.endTime));
+
+      let nF = 0, nU = 0, nP = 0; visibleRes.forEach(r => { const b = at(r.id); b ? (b.status === 'PENDING' ? nP++ : nU++) : nF++; });
+      const stat = (n, l, k) => `<div class="flex-1 min-w-[110px] rounded-2xl p-3 ${k}"><div class="text-2xl font-black">${n}</div><div class="text-xs font-bold opacity-80">${l}</div></div>`;
+      let h = `<div class="flex gap-3 flex-wrap items-center">${stat(nF, 'ว่างตลอดช่วง', 'bg-emerald-50 text-emerald-700')}${stat(nU, 'ใช้งานทับช่วง', 'bg-rose-50 text-rose-700')}${stat(nP, 'รออนุมัติ', 'bg-amber-50 text-amber-700')}<div class="text-xs font-bold text-slate-500 ml-auto">ช่วงที่เช็ค: ${sTime} – ${eTime}</div></div>`;
+      h += Object.keys(GROUP_LABELS).map(g => {
+        const rs = visibleRes.filter(r => r.floorGroup === g), used = new Set();
+        const cards = rs.map((r, i) => {
+          if (used.has(r.id)) return ''; const b = at(r.id), mem = [r];
+          if (b && r.mergeGroup) for (let k = i + 1; k < rs.length && rs[k].mergeGroup === r.mergeGroup; k++) { const m = at(rs[k].id); if (!m || !(m.groupId === b.groupId || m.courseTitle === b.courseTitle)) break; mem.push(rs[k]); used.add(rs[k].id); }
+          const mg = mem.length > 1, nm = mem.map(x => x.name.replace('CLASSROOM ', '')).join(' + '), cap = mem.reduce((s, x) => s + x.cap, 0);
+          const st = !b ? ['emerald', 'ว่าง'] : b.status === 'PENDING' ? ['amber', 'รออนุมัติ'] : (mg ? ['violet', 'รวมห้อง'] : (b.setupOnly ? ['slate', 'เซตอัพ'] : ['rose', 'ใช้งาน']));
+          return `<div onclick="${b ? `roomInfo('${b.id}')` : `bookRoom('${r.id}')`}" class="room-card rc-${st[0]} ${mg ? 'col-span-2 lg:col-span-' + Math.min(mem.length, 4) : ''}"><div class="flex justify-between items-start gap-2"><div><div class="font-extrabold text-slate-800">${mg ? '🔗 รวมห้อง ' + nm : r.name}</div><div class="text-[11px] text-slate-400">${cap} ที่นั่ง · ${r.furn}${r.mergeGroup && !mg ? ' · 🔗 เชื่อมต่อได้' : ''}</div></div><span class="pill pill-${st[0]}">${st[1]}</span></div>${b ? `<div class="mt-3 text-xs space-y-0.5"><div class="font-bold text-slate-800 truncate">${b.courseTitle}</div><div class="text-slate-500">⏰ ${b.startTime}–${b.endTime} · 👨‍🏫 ${b.instructor}</div><div class="text-[11px] font-semibold text-aaRed">👥 ${b.pax || 0} คน · CCTR: ${b.costCenter || '-'} · แตะเพื่อดูดีเทล</div></div>` : `<div class="mt-3 text-xs font-bold text-emerald-600">＋ ว่างช่วง ${sTime}–${eTime} · แตะเพื่อจอง</div>`}</div>`;
+        }).join('');
+        return `<div><h3 class="font-bold text-slate-700 mb-3 flex items-center gap-2"><span class="w-1.5 h-5 rounded bg-aaRed"></span>${GROUP_LABELS[g]}</h3><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">${cards}</div></div>`;
+      }).join('');
+      document.getElementById('floorMapContainer').innerHTML = h;
+    }
+
+    function toggleInstDetail(id) {
+      const el = document.getElementById('instDet-' + id);
+      if (el) el.classList.toggle('hidden');
+    }
+    function toggleCardDetails(idx) {
+      const els = [...document.querySelectorAll(`[data-card="${idx}"]`)], anyHidden = els.some(e => e.classList.contains('hidden'));
+      els.forEach(e => e.classList.toggle('hidden', !anyHidden));
+    }
+
+    function renderInstructors() {
+      if (!canSeeInstructors()) {
+        document.getElementById('instructorList').innerHTML = '<div class="text-center py-16 text-slate-400">🔒 หน้าพิกัดค้นหาสงวนสิทธิ์เฉพาะ Super Admin</div>';
+        return;
+      }
+      const date = currentGlobalDate, q = document.getElementById('searchInstructor').value.toLowerCase(), adm = userRole !== 'USER', nw = new Date(), nm = nw.getHours() * 60 + nw.getMinutes(), today = date === getTodayStr();
+      const rName = id => MASTER_RESOURCES.find(r => r.id === id)?.name || id;
+      const list = bookings.filter(b => b.date === date && b.status !== 'REJECTED' && [b.instructor, b.courseTitle, b.costCenter, rName(b.resourceId)].some(x => (x || '').toLowerCase().includes(q))), by = {};
+      list.forEach(b => (by[b.instructor.toLowerCase()] ??= []).push(b));
+      const cards = Object.values(by).map((arr, idx) => {
+        const s = {}; arr.forEach(b => {
+          const k = b.groupId + b.startTime + b.endTime;
+          (s[k] ??= { b, rooms: [] }).rooms.push(rName(b.resourceId).replace('CLASSROOM ', ''));
+        });
+        const ses = Object.values(s).sort((a, c) => a.b.startTime.localeCompare(c.b.startTime)), i = arr[0].instructor, ct = adm && (arr[0].email || arr[0].phone) ? `${arr[0].phone} · ${arr[0].email}` : '';
+        return `<div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-4"><div class="flex items-center justify-between gap-2 mb-3"><div class="flex items-center gap-3 min-w-0"><div class="avatar">${(i[0] || '?').toUpperCase()}</div><div class="min-w-0"><div class="font-extrabold text-slate-800 truncate">${i}</div><div class="text-[11px] text-slate-400 truncate">${ct || ses.length + ' รายการในวันนี้'}</div></div></div><button type="button" onclick="toggleCardDetails(${idx})" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-aaRed shrink-0 transition">▼ ดีเทล</button></div><div class="space-y-2">${ses.map(({ b, rooms }) => {
+          const on = today && timeToMins(b.startTime) <= nm && timeToMins(b.endTime) > nm;
+          return `<div class="rounded-xl ${on ? 'bg-rose-50 ring-1 ring-rose-200' : 'bg-slate-50'} overflow-hidden"><div onclick="toggleInstDetail('${b.id}')" class="cursor-pointer flex items-center gap-3 p-2.5 hover:bg-black/5"><div class="text-center shrink-0 w-12"><div class="text-xs font-extrabold text-aaRed">${b.startTime}</div><div class="text-[10px] text-slate-400">${b.endTime}</div></div><div class="min-w-0 flex-1"><div class="text-sm font-bold truncate">${b.courseTitle}</div><div class="text-[11px] text-slate-500">📍 ${rooms.join(' + ')}${rooms.length > 1 ? ' (รวมห้อง)' : ''}</div></div>${on ? '<span class="pill pill-rose">กำลังใช้งาน</span>' : b.status === 'PENDING' ? '<span class="pill pill-amber">รออนุมัติ</span>' : ''}</div><div id="instDet-${b.id}" data-card="${idx}" class="hidden px-3 pb-2.5 pt-1 text-[11px] text-slate-600 border-t border-slate-200/70 space-y-0.5"><div>👥 <b>นักเรียน/ผู้เข้าอบรม:</b> ${b.pax || 0} คน &nbsp;|&nbsp; 💼 <b>CCTR:</b> ${b.costCenter || '-'}</div><div>✉️ <b>ผู้จอง:</b> ${b.email || '-'} &nbsp;|&nbsp; 📞 <b>โทร:</b> ${b.phone || '-'}</div>${b.note ? `<div>📝 <b>Note:</b> ${b.note}</div>` : ''}<button type="button" onclick="openBookingDetail('${b.id}')" class="mt-1 px-2 py-0.5 rounded bg-white border border-slate-200 font-bold hover:text-aaRed">ดูรายละเอียดเต็ม / ประวัติ</button></div></div>`;
+        }).join('')}</div></div>`;
+      });
+      document.getElementById('instructorList').innerHTML = cards.length ? `<div class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">${cards.join('')}</div>` : '<div class="text-center py-16 text-slate-400"><div class="text-5xl mb-2">🔍</div>ไม่พบข้อมูลพิกัดในวันนี้</div>';
+    }
+
+    let mineF = 'UP';
+    function setMine(f) { mineF = f; renderMine(); }
+    function renderMine() {
+      const me = (currentUser || '').toLowerCase(), td = getTodayStr(), G = {};
+      const rName = id => MASTER_RESOURCES.find(r => r.id === id)?.name || id;
+      bookings.filter(b => b.email === me).forEach(b => (G[b.groupId] ??= []).push(b));
+      const all = Object.values(G).map(a => a.sort((x, y) => (x.date + x.startTime).localeCompare(y.date + y.startTime))), last = a => a[a.length - 1].date;
+      const f = { UP: a => last(a) >= td && a[0].status !== 'REJECTED', PEND: a => a.some(b => b.status === 'PENDING'), PAST: a => last(a) < td };
+      document.getElementById('mineTabs').innerHTML = [['UP', 'กำลังจะมาถึง'], ['PEND', 'รออนุมัติ'], ['PAST', 'ผ่านมาแล้ว']].map(([k, l]) => `<button onclick="setMine('${k}')" class="seg ${mineF === k ? 'on' : ''}">${l}<b>${all.filter(f[k]).length}</b></button>`).join('');
+      const gs = all.filter(f[mineF]).sort((a, b) => mineF === 'PAST' ? b[0].date.localeCompare(a[0].date) : a[0].date.localeCompare(b[0].date));
+      const col = { CONFIRMED: ['emerald', 'ยืนยันแล้ว'], PENDING: ['amber', 'รออนุมัติ'], REJECTED: ['rose', 'ไม่อนุมัติ'] };
+      document.getElementById('mineList').innerHTML = gs.length ? `<div class="grid lg:grid-cols-2 gap-4">${gs.map(a => {
+        const isR = x => resType(x.resourceId)?.type === 'room', ra = a.filter(isR), ea = a.filter(x => !isR(x)), b = ra[0] || a[0], days = [...new Set(a.map(x => x.date))], rooms = [...new Set((ra.length ? ra : a).map(x => rName(x.resourceId).replace('CLASSROOM ', '')))], st = col[a.some(x => x.status === 'PENDING') ? 'PENDING' : b.status] || col.PENDING, past = mineF === 'PAST';
+        return `<div onclick="openBookingDetail('${b.id}')" class="cursor-pointer bg-white rounded-2xl border border-slate-100 shadow-sm p-4 flex flex-col gap-3 border-l-4 border-l-${st[0]}-500 hover:shadow-md transition"><div class="flex justify-between items-start gap-2"><div class="font-extrabold text-slate-800">${b.courseTitle}${b.setupOnly ? ' <span class="text-[11px] font-bold text-slate-500">(เปิดเซตอัพ)</span>' : ''}</div><span class="pill pill-${st[0]}">${st[1]}</span></div><div class="text-xs text-slate-500 space-y-1"><div>📅 ${days.length > 1 ? `${days[0]} → ${days[days.length - 1]} (${days.length} วัน)` : days[0]}</div><div>⏰ ${b.startTime}–${b.endTime}</div><div>📍 ${rooms.join(' + ')}${rooms.length > 1 && days.length === 1 ? ' (รวมห้อง)' : ''}${b.pax ? ` · 👥 ${b.pax} คน` : ''} · 💼 CCTR: ${b.costCenter || '-'}</div>${ea.length ? `<div>🛠️ ${[...new Set(ea.map(x => rName(x.resourceId) + ' ' + x.startTime + '–' + x.endTime))].join(' · ')}</div>` : ''}${b.rejectReason ? `<div class="text-rose-600 font-semibold">⛔ เหตุผล: ${b.rejectReason}</div>` : ''}<div class="text-[11px] font-semibold text-aaRed pt-0.5">คลิกการ์ดเพื่อดูรายละเอียดเพิ่มเติม</div></div><div onclick="event.stopPropagation()">${past ? '' : (a.length > 1 ? `<details class="text-xs"><summary class="cursor-pointer font-bold text-slate-500">ดูทุกรายการ (${a.length})</summary><div class="mt-2 space-y-1 max-h-40 overflow-y-auto custom-scrollbar">${a.map(x => `<div class="flex justify-between items-center bg-slate-50 rounded-lg px-3 py-1.5"><span>${x.date} · ${rName(x.resourceId).replace('CLASSROOM ', '')}</span><button onclick="cancelMine('${x.id}')" class="text-rose-600 font-bold">ยกเลิก</button></div>`).join('')}</div></details><button onclick="cancelMine('${b.groupId}',1)" class="mt-2 self-start text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100">ยกเลิกทั้งชุด (${a.length})</button>` : `<button onclick="cancelMine('${b.id}')" class="self-start text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100">ยกเลิกการจอง</button>`)}</div></div>`;
+      }).join('')}</div>` : '<div class="text-center py-16 text-slate-400"><div class="text-5xl mb-2">🗂️</div>ยังไม่มีรายการในหมวดนี้</div>';
+    }
+
+    const TH_M = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'], TH_D = ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'];
+    const iso = d => d.toISOString().split('T')[0], dow = s => new Date(s + 'T00:00:00Z').getUTCDay(), resType = id => MASTER_RESOURCES.find(r => r.id === id);
+    const addD = (s, n) => { const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return iso(d); };
+    const CW = 48, LW2 = 200; let tlWin = null, tlBusy = false, tlLock = 0;
+    const lbl = r => `<div style="width:${LW2}px" class="shrink-0 px-3 flex flex-col justify-center sticky left-0 z-10 bg-white ${r.mergeGroup ? 'lbl-link' : ''}"><div class="font-bold text-xs sm:text-sm truncate">${r.name}${r.mergeGroup ? ' <span title="ห้องเชื่อมต่อได้" class="text-violet-500">🔗</span>' : ''}</div><div class="text-[10px] text-slate-400 truncate">${r.cap} ที่นั่ง · ${r.furn}</div></div>`;
+    const grpHd = g => `<div class="px-4 py-1.5 text-xs font-bold text-slate-500 bg-slate-50 border-y border-slate-100 sticky left-0 z-20">${GROUP_LABELS[g]}</div>`;
+
+    function changeDate(dir) {
+      const m = document.getElementById('timelineViewMode').value, d = new Date(currentGlobalDate + 'T00:00:00Z');
+      if (activeTab === 'tab-timeline' && m === 'WEEKLY') d.setUTCDate(d.getUTCDate() + 7 * dir);
+      else if (activeTab === 'tab-timeline' && m === 'MONTHLY') d.setUTCMonth(d.getUTCMonth() + dir);
+      else if (activeTab === 'tab-timeline' && m === 'YEARLY') d.setUTCFullYear(d.getUTCFullYear() + dir);
+      else d.setUTCDate(d.getUTCDate() + dir);
+      syncDate(iso(d));
+    }
+
+    function isConnectedMergedOnDay(dayBooks, b) {
+      const r = resType(b.resourceId);
+      if (!r?.mergeGroup) return false;
+      return dayBooks.some(x =>
+        x.id !== b.id &&
+        x.startTime === b.startTime &&
+        x.endTime === b.endTime &&
+        resType(x.resourceId)?.mergeGroup === r.mergeGroup &&
+        (x.groupId === b.groupId || x.courseTitle === b.courseTitle)
+      );
+    }
+
+    function tlIndex() {
+      const by = {}, mg = new Set(), live = bookings.filter(b => b.status !== 'REJECTED');
+      live.forEach(b => ((by[b.date] ??= {})[b.resourceId] ??= []).push(b));
+      Object.keys(by).forEach(d => {
+        const dayAll = Object.values(by[d]).flat();
+        dayAll.forEach(b => { if (isConnectedMergedOnDay(dayAll, b)) mg.add(b.id); });
+      });
+      return { by, mg };
+    }
+
+    function tlRooms() {
+      const f = document.getElementById('timelineFilter').value;
+      const vis = getVisibleResources();
+      return Object.keys(GROUP_LABELS).filter(g => f === 'ALL' || f === g).map(g => ({ g, rs: vis.filter(r => r.floorGroup === g) })).filter(x => x.rs.length);
+    }
+
+    function dayCell(rid, d) {
+      const rName = id => MASTER_RESOURCES.find(r => r.id === id)?.name || id;
+      const bs = bookings.filter(b => b.date === d && b.resourceId === rid && b.status !== 'REJECTED').sort((a, b) => a.startTime.localeCompare(b.startTime));
+      if (!bs.length) return openBookingModal(rid, d);
+      Swal.fire({ title: `${rName(rid)} · ${d}`, html: `<div class="text-left text-sm space-y-2">${bs.map(b => `<div onclick="Swal.close();openBookingDetail('${b.id}')" class="cursor-pointer p-2 rounded-xl bg-slate-50 hover:bg-slate-100"><b>${b.startTime}–${b.endTime}</b> ${b.status === 'PENDING' ? '⏳' : ''}<div>${b.courseTitle}</div><div class="text-xs text-slate-500">👨‍🏫 ${b.instructor} · 👥 ${b.pax || 0} คน · แตะเพื่อดูดีเทล</div></div>`).join('')}</div>`, showCancelButton: true, confirmButtonText: '＋ จองเพิ่มในวันนี้', cancelButtonText: 'ปิด', confirmButtonColor: '#E11D2B' }).then(r => { if (r.isConfirmed) openBookingModal(rid, d); });
+    }
+    function gotoDay(d) { document.getElementById('timelineViewMode').value = 'DAILY'; syncDate(d); }
+    function gotoMonth(d) { document.getElementById('timelineViewMode').value = 'MONTHLY'; syncDate(d); }
+
+    function renderWeek() {
+      const c = document.getElementById('timelineContainer'); c.onscroll = null;
+      const { by, mg } = tlIndex(), td = getTodayStr(), st = addD(currentGlobalDate, 1 - (dow(currentGlobalDate) || 7)), days = [0, 1, 2, 3, 4, 5, 6].map(i => addD(st, i));
+      let h = `<div style="min-width:${LW2 + 7 * 150}px"><div class="sticky top-0 z-30 flex bg-white border-b border-slate-100"><div style="width:${LW2}px" class="shrink-0 sticky left-0 bg-white z-40 p-3 text-xs font-bold text-slate-500">ห้อง / Lab / อุปกรณ์</div>${days.map(d => `<div class="flex-1 min-w-[150px] text-center py-2 border-l border-slate-100 ${d === td ? 'bg-rose-50 text-aaRed' : 'text-slate-600'}"><div class="text-[11px]">${TH_D[dow(d)]}</div><div class="font-extrabold">${+d.slice(8)}/${+d.slice(5, 7)}</div></div>`).join('')}</div>`;
+      tlRooms().forEach(({ g, rs }) => {
+        h += grpHd(g);
+        rs.forEach(r => h += `<div class="flex border-b border-slate-100" style="min-height:60px">${lbl(r)}${days.map(d => `<div class="flex-1 min-w-[150px] p-1 border-l border-slate-100 cursor-pointer hover:bg-rose-50/60 ${[0, 6].includes(dow(d)) ? 'bg-slate-50/70' : ''}" onclick="dayCell('${r.id}','${d}')">${(by[d]?.[r.id] || []).sort((a, b) => a.startTime.localeCompare(b.startTime)).map(b => `<div onclick="event.stopPropagation();roomInfo('${b.id}')" class="rounded-lg px-2 py-1 mb-1 text-[10px] leading-tight font-semibold ${b.status === 'PENDING' ? 'bg-amber-100 text-amber-900 border border-amber-300' : mg.has(b.id) ? 'bg-violet-600 text-white' : b.setupOnly ? 'bg-slate-600 text-white' : 'text-white'}" style="${b.status !== 'PENDING' && !mg.has(b.id) && !b.setupOnly ? `background:${b.tagColor || '#E11D2B'}` : ''}"><b>${b.startTime}–${b.endTime}</b><div class="truncate">${mg.has(b.id) ? '🔗 รวมห้อง ' : ''}${b.courseTitle}</div></div>`).join('')}</div>`).join('')}</div>`);
+      });
+      c.innerHTML = h + '</div>';
+    }
+
+    function renderMonth(shift = 0) {
+      const c = document.getElementById('timelineContainer'), key = currentGlobalDate.slice(0, 7), fresh = !tlWin || tlWin.key !== key, keep = c.scrollLeft;
+      if (fresh) { tlWin = { key, start: key + '-01', days: 62 }; tlLock = Date.now() + 500; }
+      const { by, mg } = tlIndex(), td = getTodayStr(), days = Array.from({ length: tlWin.days }, (_, i) => addD(tlWin.start, i)), segs = [];
+      days.forEach(d => { const m = d.slice(0, 7); if (!segs.length || segs[segs.length - 1].m !== m) segs.push({ m, n: 0 }); segs[segs.length - 1].n++; });
+      let h = `<div style="min-width:${LW2 + days.length * CW}px"><div class="sticky top-0 z-30 bg-white border-b border-slate-100"><div class="flex"><div style="width:${LW2}px" class="shrink-0 sticky left-0 bg-white z-40"></div>${segs.map(s => `<div style="width:${s.n * CW}px" class="px-3 py-1.5 text-xs font-extrabold text-aaRed border-l border-slate-100 overflow-hidden whitespace-nowrap">${TH_M[+s.m.slice(5) - 1]} ${+s.m.slice(0, 4) + 543}</div>`).join('')}</div><div class="flex"><div style="width:${LW2}px" class="shrink-0 sticky left-0 bg-white z-40 p-2 text-xs font-bold text-slate-500">ห้อง / Lab / อุปกรณ์</div>${days.map(d => { const w = dow(d); return `<div style="width:${CW}px" class="shrink-0 text-center py-1 border-l border-slate-100 text-[11px] ${d === td ? 'bg-rose-50 text-aaRed font-extrabold' : w === 0 || w === 6 ? 'bg-slate-50 text-slate-400' : 'text-slate-600'}"><div class="text-[9px]">${TH_D[w]}</div>${+d.slice(8)}</div>`; }).join('')}</div></div>`;
+      tlRooms().forEach(({ g, rs }) => {
+        h += grpHd(g);
+        rs.forEach(r => h += `<div class="flex border-b border-slate-100" style="height:44px">${lbl(r)}${days.map(d => { const bs = by[d]?.[r.id] || []; return `<div style="width:${CW}px" class="shrink-0 border-l border-slate-100 p-[3px] cursor-pointer hover:bg-rose-50 ${[0, 6].includes(dow(d)) ? 'bg-slate-50/70' : ''}" onclick="dayCell('${r.id}','${d}')" title="${bs.map(b => (mg.has(b.id) ? '[รวมห้อง] ' : '') + b.startTime + '-' + b.endTime + ' ' + b.courseTitle).join('&#10;')}">${bs.length ? `<div class="relative h-full rounded-md bg-slate-100 overflow-hidden">${bs.map(b => { const s = (Math.max(timeToMins(b.startTime), 540) - 540) / 5.4, e = (Math.min(timeToMins(b.endTime), 1080) - 540) / 5.4, bg = b.status === 'PENDING' ? '#fbbf24' : mg.has(b.id) ? '#7c3aed' : b.setupOnly ? '#64748b' : (b.tagColor || '#E11D2B'); return `<i class="absolute top-0 bottom-0" style="background:${bg};left:${Math.max(s, 0)}%;width:${Math.max(e - s, 8)}%"></i>`; }).join('')}</div>` : ''}</div>`; }).join('')}</div>`);
+      });
+      c.innerHTML = h + '</div>'; c.onscroll = tlScroll; c.scrollLeft = fresh ? 0 : keep + shift;
+    }
+    function tlScroll() {
+      const c = document.getElementById('timelineContainer');
+      if (tlBusy || Date.now() < tlLock || document.getElementById('timelineViewMode').value !== 'MONTHLY') return;
+      tlBusy = true;
+      if (c.scrollLeft + c.clientWidth > c.scrollWidth - 300) { tlWin.days += 31; renderMonth(); }
+      else if (c.scrollLeft < 150) { tlWin.start = addD(tlWin.start, -31); tlWin.days += 31; renderMonth(31 * CW); }
+      tlBusy = false;
+    }
+
+    function renderYear() {
+      const c = document.getElementById('timelineContainer'); c.onscroll = null;
+      const y = +currentGlobalDate.slice(0, 4), ids = new Set(tlRooms().flatMap(x => x.rs.map(r => r.id))), cnt = {}, td = getTodayStr();
+      bookings.forEach(b => { if (b.status !== 'REJECTED' && b.date.startsWith(y + '-') && ids.has(b.resourceId)) cnt[b.date] = (cnt[b.date] || 0) + 1; });
+      const col = n => !n ? 'bg-slate-50 text-slate-400' : n < 3 ? 'bg-rose-100 text-rose-800' : n < 6 ? 'bg-rose-300 text-rose-900' : n < 10 ? 'bg-rose-500 text-white' : 'bg-rose-700 text-white';
+      const months = [...Array(12)].map((_, m) => {
+        const dim = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(), off = (new Date(Date.UTC(y, m, 1)).getUTCDay() + 6) % 7, mk = `${y}-${String(m + 1).padStart(2, '0')}`; let tot = 0, cells = '<div></div>'.repeat(off);
+        for (let d = 1; d <= dim; d++) { const ds = `${mk}-${String(d).padStart(2, '0')}`, n = cnt[ds] || 0; tot += n; cells += `<button onclick="gotoDay('${ds}')" title="${ds}: ${n} รายการ" class="aspect-square rounded-lg text-[11px] font-bold ${col(n)} ${ds === td ? 'ring-2 ring-sky-500' : ''} hover:scale-110 transition">${d}</button>`; }
+        return `<div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-3"><div class="flex justify-between items-center mb-2"><button onclick="gotoMonth('${mk}-01')" class="font-extrabold text-slate-800 hover:text-aaRed">${TH_M[m]}</button><span class="text-[11px] font-bold text-slate-400">${tot} รายการ</span></div><div class="grid grid-cols-7 gap-1 text-center text-[10px] text-slate-400 mb-1">${['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา'].map(x => `<div>${x}</div>`).join('')}</div><div class="grid grid-cols-7 gap-1">${cells}</div></div>`;
+      }).join('');
+      c.innerHTML = `<div class="p-4"><div class="flex flex-wrap items-center gap-3 mb-4"><div class="text-lg font-extrabold text-slate-800">ปี ${y + 543} (${y})</div><div class="flex items-center gap-1 text-[11px] text-slate-500">น้อย ${[0, 1, 3, 6, 10].map(n => `<i class="w-4 h-4 rounded ${col(n).split(' ')[0]}"></i>`).join('')} มาก <span class="ml-2">· คลิกวันเพื่อดูตารางรายวัน / คลิกชื่อเดือนเพื่อดูรายเดือน</span></div></div><div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">${months}</div></div>`;
+    }
+
+    function renderEqPicker() {
+      document.getElementById('modalEqList').innerHTML = getVisibleResources().filter(isLabResource).map(r => `<div class="eqrow flex flex-wrap items-center justify-between gap-2 py-1.5 border-b border-slate-100 last:border-0"><label class="flex items-center gap-2 font-semibold text-sm cursor-pointer"><input type="checkbox" class="modal-eq-cb w-4 h-4" value="${r.id}" onchange="eqToggle(this)">${r.name}</label><div class="eqtime items-center gap-1 text-xs" style="display:none"><input type="time" class="eq-s border rounded-lg px-2 py-1" oninput="this.closest('.eqrow').dataset.auto=''"><span>–</span><input type="time" class="eq-e border rounded-lg px-2 py-1" oninput="this.closest('.eqrow').dataset.auto=''"></div></div>`).join('') + '<div class="text-[11px] text-slate-400 pt-2">ระบุเวลาที่ใช้จริงของ Lab / Mock-up / อุปกรณ์แต่ละชิ้น (ต้องอยู่ในช่วงเวลาห้องที่จอง) เช่น ห้อง 09:00–13:00 · A320 SERVICE MOCKUP 10:00–11:00</div>';
+    }
+    function eqToggle(cb) {
+      const row = cb.closest('.eqrow'); row.querySelector('.eqtime').style.display = cb.checked ? 'flex' : 'none';
+      if (cb.checked && !row.querySelector('.eq-s').value) { row.querySelector('.eq-s').value = document.getElementById('modalStart').value; row.querySelector('.eq-e').value = document.getElementById('modalEnd').value; row.dataset.auto = '1'; }
+    }
+
+    async function submitModalBooking(ev) {
+      ev.preventDefault();
+      const rName = id => MASTER_RESOURCES.find(r => r.id === id)?.name || id;
+      const v = id => document.getElementById(id).value, rooms = [...document.querySelectorAll('.modal-room-cb:checked')].map(c => c.value), T = timeToMins, w = (t, m) => Swal.fire(t, m, 'warning');
+      const setupOnly = !!document.getElementById('modalSetupOnly')?.checked;
+      const eq = document.getElementById('modalUseEq').checked ? [...document.querySelectorAll('.modal-eq-cb:checked')].map(c => { const r = c.closest('.eqrow'); return { id: c.value, s: r.querySelector('.eq-s').value, e: r.querySelector('.eq-e').value }; }) : [];
+      if (!rooms.length && !eq.length) return w('ข้อมูลไม่ครบ', 'โปรดเลือกห้องหรือ Lab/อุปกรณ์อย่างน้อย 1 รายการ');
+      const rs = v('modalStart'), re = v('modalEnd');
+      if (rooms.length && T(rs) >= T(re)) return w('เวลาไม่ถูกต้อง', 'เวลาเริ่มต้องน้อยกว่าเวลาจบ');
+      for (const x of eq) {
+        if (!x.s || !x.e || T(x.s) >= T(x.e)) return w('เวลาไม่ถูกต้อง', `${rName(x.id)}: ระบุเวลาเริ่ม-จบให้ถูกต้อง`);
+        if (rooms.length && (T(x.s) < T(rs) || T(x.e) > T(re))) return w('เวลาเกินช่วงเวลาห้อง', `${rName(x.id)} ต้องอยู่ในช่วง ${rs}–${re} ของห้องที่จอง`);
+      }
+      const pax = Number(v('modalPax')) || 0, cap = rooms.reduce((s, i) => s + (resType(i)?.cap || 0), 0);
+      if (rooms.length && pax > cap && !(await Swal.fire({ title: 'จำนวนคนเกินความจุ', text: `${pax} คน > ความจุรวม ${cap} ที่นั่ง จองต่อหรือไม่?`, icon: 'warning', showCancelButton: true, confirmButtonText: 'จองต่อ', cancelButtonText: 'แก้ไข' })).isConfirmed) return;
+      const base = { date: v('modalDate'), startTime: rs, endTime: re, courseTitle: v('modalTitle'), instructor: v('modalInst'), costCenter: v('modalCC') || '-', phone: v('modalPhone') || '-', note: v('modalNote'), pax, setupOnly };
+      await window.send([...rooms.map(r => ({ ...base, resourceId: r })), ...eq.map(x => ({ ...base, resourceId: x.id, startTime: x.s, endTime: x.e }))], base.date, true);
+    }
+
+    async function createYearlyBatch() {
+      const v = id => document.getElementById(id).value, t = v('bTitle'), dS = v('bDStart'), dE = v('bDEnd'), tS = v('bTStart'), tE = v('bTEnd');
+      const setupOnly = !!document.getElementById('bSetupOnly')?.checked;
+      const rIds = [...document.querySelectorAll('.batch-room-cb:checked')].map(c => c.value);
+      const eqRows = document.getElementById('bUseEq').checked ? [...document.querySelectorAll('.batch-eq-cb:checked')].map(cb => {
+        const row = cb.closest('.batch-eq-row');
+        return { id: cb.value, dStart: row.querySelector('.beq-dstart')?.value || dS, dEnd: row.querySelector('.beq-dend')?.value || dE, tStart: row.querySelector('.beq-tstart')?.value || tS, tEnd: row.querySelector('.beq-tend')?.value || tE };
+      }) : [];
+      if (!t || !dS || !dE || (!rIds.length && !eqRows.length)) return Swal.fire('ข้อมูลไม่ครบ', 'กรอกชื่อ, วันที่ และเลือกห้องหรือ Lab/อุปกรณ์อย่างน้อย 1 รายการ', 'warning');
+      if (dS > dE) return Swal.fire('วันที่ไม่ถูกต้อง', 'วันเริ่มต้องไม่เกินวันสิ้นสุด', 'warning');
+      if (rIds.length && timeToMins(tS) >= timeToMins(tE)) return Swal.fire('เวลาไม่ถูกต้อง', 'เวลาเริ่มต้องน้อยกว่าเวลาจบ', 'warning');
+      for (const eq of eqRows) {
+        if (!eq.dStart || !eq.dEnd || eq.dStart > eq.dEnd) return Swal.fire('วันที่ไม่ถูกต้อง', `${resType(eq.id)?.name || eq.id}: วันเริ่มต้องไม่เกินวันสิ้นสุด`, 'warning');
+        if (!eq.tStart || !eq.tEnd || timeToMins(eq.tStart) >= timeToMins(eq.tEnd)) return Swal.fire('เวลาไม่ถูกต้อง', `${resType(eq.id)?.name || eq.id}: เวลาเริ่มต้องน้อยกว่าเวลาจบ`, 'warning');
+      }
+      const dows = [...document.querySelectorAll('.b-dow:checked')].map(e => +e.value), list = [];
+      const base = { courseTitle: t, instructor: v('bInst') || '-', costCenter: v('bCC') || '-', phone: '-', note: v('bNote'), pax: Number(v('bPax')) || 0, setupOnly, batch: 1 };
+      const walk = (a, b, fn) => { for (let d = new Date(a + 'T00:00:00Z'); d <= new Date(b + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 1)) if (dows.includes(d.getUTCDay())) fn(d.toISOString().split('T')[0]); };
+      rIds.forEach(r => walk(dS, dE, ds => list.push({ ...base, date: ds, startTime: tS, endTime: tE, resourceId: r })));
+      eqRows.forEach(eq => walk(eq.dStart, eq.dEnd, ds => list.push({ ...base, date: ds, startTime: eq.tStart, endTime: eq.tEnd, resourceId: eq.id })));
+      if (!list.length) return Swal.fire('ไม่พบวันที่ตรงเงื่อนไข', '', 'warning');
+      await window.send(list, dS, false);
+    }
   </script>
 </body>
 </html>
